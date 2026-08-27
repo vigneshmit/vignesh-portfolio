@@ -1,0 +1,180 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.portfolio-footer {
+  position: relative;
+  z-index: 10;
+  background: #05070a;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 5rem 0 2.5rem;
+  margin-top: 4rem;
+
+  .footer-top-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 3.5rem;
+    padding-bottom: 3.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+    @include tablet {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+
+  .footer-brand-col {
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 1rem;
+
+      .brand-icon {
+        color: #61dafb;
+        font-size: 1.4rem;
+        display: flex;
+      }
+
+      .spin-slow {
+        animation: spinSlow 20s linear infinite;
+      }
+    }
+
+    .footer-tagline {
+      font-size: 0.95rem;
+      color: $text-secondary;
+      line-height: 1.6;
+      max-width: 420px;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      font-size: 0.8rem;
+      color: #34d399;
+
+      .status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #10b981;
+        box-shadow: 0 0 6px #10b981;
+        animation: statusPulse 2s infinite ease-in-out;
+      }
+    }
+  }
+
+  .footer-col-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-nav-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1.5rem;
+
+    a {
+      color: $text-secondary;
+      font-size: 0.92rem;
+      transition: color $transition-fast, transform $transition-fast;
+      display: inline-block;
+
+      &:hover {
+        color: #ffffff;
+        transform: translateX(4px);
+      }
+    }
+  }
+
+  .footer-social-col {
+    .footer-social-icons {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+
+      .social-icon-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: $text-secondary;
+        font-size: 1.15rem;
+        transition: all $transition-fast;
+
+        &:hover {
+          background: rgba(99, 102, 241, 0.2);
+          border-color: rgba(99, 102, 241, 0.5);
+          color: #ffffff;
+          transform: translateY(-3px);
+          box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+        }
+      }
+    }
+
+    .back-to-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: $text-primary;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all $transition-fast;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.3);
+        color: #ffffff;
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  .footer-bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 2rem;
+    font-size: 0.85rem;
+    color: $text-muted;
+
+    @include mobile {
+      flex-direction: column;
+      gap: 0.75rem;
+      text-align: center;
+    }
+
+    .crafted-text {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+
+      .code-icon {
+        color: $accent-cyan;
+      }
+    }
+  }
+}

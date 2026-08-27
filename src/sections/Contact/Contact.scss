@@ -1,0 +1,285 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.contact-section {
+  position: relative;
+  z-index: 2;
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 3.5rem;
+    align-items: start;
+
+    @include tablet {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
+
+  // Left column: Info card
+  .contact-info-col {
+    .contact-info-tilt {
+      height: 100%;
+    }
+
+    .contact-info-card {
+      padding: 2.5rem;
+      border-radius: 24px;
+      background: rgba(14, 18, 28, 0.8);
+      backdrop-filter: blur(20px);
+
+      @include mobile {
+        padding: 1.5rem;
+      }
+
+      .info-card-top {
+        margin-bottom: 2rem;
+
+        .availability-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          padding: 0.35rem 0.8rem;
+          border-radius: 9999px;
+          background: rgba(16, 185, 129, 0.08);
+          border: 1px solid rgba(16, 185, 129, 0.25);
+          font-size: 0.78rem;
+          color: #34d399;
+          margin-bottom: 1.25rem;
+
+          .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 6px #10b981;
+            animation: statusPulse 2s infinite ease-in-out;
+          }
+        }
+
+        .info-headline {
+          font-size: 1.45rem;
+          font-weight: 700;
+          color: #ffffff;
+          margin-bottom: 0.5rem;
+        }
+
+        .info-sub {
+          font-size: 0.95rem;
+          color: $text-secondary;
+          line-height: 1.6;
+        }
+      }
+
+      .email-copy-box {
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.75rem;
+
+        .email-meta {
+          .label {
+            font-size: 0.7rem;
+            color: $text-muted;
+            display: block;
+            margin-bottom: 0.2rem;
+          }
+          .email-text {
+            font-size: 0.92rem;
+            color: #ffffff;
+            font-weight: 600;
+          }
+        }
+
+        .copy-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          padding: 0.45rem 0.85rem;
+          border-radius: 8px;
+          background: rgba(99, 102, 241, 0.15);
+          border: 1px solid rgba(99, 102, 241, 0.35);
+          color: #ffffff;
+          font-size: 0.78rem;
+          transition: all $transition-fast;
+
+          .copied-icon {
+            color: $accent-emerald;
+          }
+
+          &:hover {
+            background: rgba(99, 102, 241, 0.3);
+            border-color: rgba(99, 102, 241, 0.6);
+            transform: scale(1.04);
+          }
+        }
+      }
+
+      .info-details-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+        font-size: 0.82rem;
+        color: $text-secondary;
+        margin-bottom: 2rem;
+
+        .info-detail-item {
+          display: flex;
+          align-items: center;
+          gap: 0.55rem;
+
+          .item-icon {
+            color: $accent-cyan;
+            font-size: 1rem;
+          }
+        }
+      }
+
+      .info-social-links {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+
+        .social-box {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.45rem;
+          padding: 0.75rem 0.5rem;
+          border-radius: 12px;
+          background: rgba(255, 255, 255, 0.03);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          color: $text-secondary;
+          font-size: 0.82rem;
+          transition: all $transition-fast;
+
+          &:hover {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: rgba(99, 102, 241, 0.4);
+            color: #ffffff;
+            transform: translateY(-2px);
+          }
+        }
+      }
+    }
+  }
+
+  // Right column: Form
+  .contact-form-col {
+    .contact-form-wrapper {
+      padding: 2.75rem 3rem;
+      border-radius: 24px;
+      background: rgba(14, 18, 28, 0.85);
+      backdrop-filter: blur(20px);
+
+      @include mobile {
+        padding: 1.75rem;
+      }
+    }
+
+    .form-title {
+      font-size: 1.35rem;
+      color: #ffffff;
+      font-weight: 700;
+      margin-bottom: 1.75rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+
+      .form-row-dual {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+
+        @include mobile {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+
+        .form-label {
+          font-size: 0.78rem;
+          color: $text-muted;
+          letter-spacing: 0.03em;
+        }
+
+        .form-input, .form-textarea {
+          width: 100%;
+          padding: 0.85rem 1.15rem;
+          border-radius: 12px;
+          background: rgba(0, 0, 0, 0.35);
+          border: 1px solid rgba(255, 255, 255, 0.09);
+          color: #ffffff;
+          font-size: 0.92rem;
+          transition: all $transition-fast;
+
+          &:focus {
+            outline: none;
+            border-color: $accent-indigo;
+            box-shadow: 0 0 16px rgba(99, 102, 241, 0.25);
+            background: rgba(0, 0, 0, 0.5);
+          }
+
+          &::placeholder {
+            color: #475569;
+          }
+        }
+
+        .form-textarea {
+          resize: vertical;
+          min-height: 120px;
+        }
+      }
+    }
+
+    // Success State
+    .form-success-message {
+      text-align: center;
+      padding: 2.5rem 1rem;
+
+      .success-icon-box {
+        width: 64px;
+        height: 64px;
+        border-radius: 20px;
+        background: rgba(16, 185, 129, 0.15);
+        border: 1px solid rgba(16, 185, 129, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+
+        .spark-icon {
+          font-size: 2rem;
+          color: #34d399;
+        }
+      }
+
+      .success-title {
+        font-size: 1.6rem;
+        color: #ffffff;
+        font-weight: 800;
+        margin-bottom: 0.75rem;
+      }
+
+      .success-desc {
+        font-size: 1rem;
+        color: $text-secondary;
+        line-height: 1.6;
+        max-width: 440px;
+        margin: 0 auto 2rem;
+      }
+    }
+  }
+}
