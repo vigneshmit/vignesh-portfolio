@@ -1,124 +1,90 @@
 import React from 'react';
-import { personalData } from '../../data/portfolioData';
-import { FaGithub, FaLinkedinIn, FaTwitter, FaReact } from 'react-icons/fa';
-import { ArrowUp, Heart, Mail, Code2 } from 'lucide-react';
-import { MagneticButton } from '../common/MagneticButton';
+import { personalData, footerLinks } from '../../data/portfolioData';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import './Footer.scss';
 
 export const Footer = () => {
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="portfolio-footer">
+    <footer className="editorial-footer">
       <div className="container">
-        <div className="footer-top-row">
-          {/* Developer identity */}
-          <div className="footer-brand-col">
-            <div className="footer-brand">
-              <span className="brand-icon"><FaReact className="spin-slow" /></span>
-              <span className="brand-name font-mono">{personalData.name}</span>
+        {/* Top Sitemap Grid */}
+        <div className="footer-top-grid">
+          {/* Brand Monogram & Mission */}
+          <div className="footer-brand-side">
+            <div className="brand-monogram">
+              <span className="brand-symbol">✦</span>
+              <span className="brand-name">{personalData.brandName || personalData.name}</span>
             </div>
-            <p className="footer-tagline">
-              Senior React.js & UI Engineer crafting immersive digital experiences, high-performance interfaces, and design systems.
+            <p className="footer-mission-text">
+              Senior Frontend &amp; UI Engineer specialized in building high-performing web applications, design systems, and fluid interactive interfaces.
             </p>
-            <div className="footer-status-badge">
-              <span className="status-dot" />
+            <div className="footer-availability-tag">
+              <span className="avail-dot" />
               <span>{personalData.availability}</span>
             </div>
           </div>
 
-          {/* Quick Navigation */}
-          <div className="footer-links-col">
-            <h4 className="footer-col-title font-mono">Navigation</h4>
-            <ul className="footer-nav-list">
-              <li><a href="#hero">Home</a></li>
-              <li><a href="#about">About</a></li>
-              <li><a href="#skills">Skills</a></li>
-              <li><a href="#process">Process</a></li>
-              <li><a href="#experience">Experience</a></li>
-              <li><a href="#projects">Projects</a></li>
-              <li><a href="#playground">Playground</a></li>
-              <li><a href="#contact">Contact</a></li>
+          {/* Navigation Column */}
+          <div className="footer-nav-col">
+            <h4 className="footer-column-heading">Navigation</h4>
+            <ul className="footer-links-list">
+              {footerLinks.navigation.map((link, idx) => (
+                <li key={idx}>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Connect & Socials */}
-          <div className="footer-social-col">
-            <h4 className="footer-col-title font-mono">Connect</h4>
-            <div className="footer-social-icons">
-              <a 
-                href={personalData.github} 
-                target="_blank" 
-                rel="noreferrer" 
-                className="social-icon-btn" 
-                aria-label="GitHub"
-                data-cursor="hover"
-              >
-                <FaGithub />
-              </a>
-              <a 
-                href={personalData.linkedin} 
-                target="_blank" 
-                rel="noreferrer" 
-                className="social-icon-btn" 
-                aria-label="LinkedIn"
-                data-cursor="hover"
-              >
-                <FaLinkedinIn />
-              </a>
-              <a 
-                href={personalData.twitter} 
-                target="_blank" 
-                rel="noreferrer" 
-                className="social-icon-btn" 
-                aria-label="Twitter"
-                data-cursor="hover"
-              >
-                <FaTwitter />
-              </a>
-              <a 
-                href={`mailto:${personalData.email}`} 
-                className="social-icon-btn" 
-                aria-label="Email"
-                data-cursor="hover"
-              >
-                <Mail />
-              </a>
-            </div>
+          {/* Socials Column */}
+          <div className="footer-nav-col">
+            <h4 className="footer-column-heading">Connect</h4>
+            <ul className="footer-links-list">
+              {footerLinks.socials.map((link, idx) => (
+                <li key={idx}>
+                  <a href={link.href} target="_blank" rel="noreferrer" className="social-link-item">
+                    <span>{link.label}</span>
+                    <ArrowUpRight size={13} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            <div className="footer-back-to-top-wrap">
-              <MagneticButton strength={0.4}>
-                <button 
-                  onClick={scrollToTop} 
-                  className="back-to-top-btn"
-                  data-cursor="hover"
-                  aria-label="Back to top"
-                >
-                  <ArrowUp />
-                  <span>Back to Top</span>
-                </button>
-              </MagneticButton>
-            </div>
+          {/* Location / Tech Column */}
+          <div className="footer-nav-col">
+            <h4 className="footer-column-heading">Engineering</h4>
+            <p className="footer-small-copy">
+              Built with React 19, Vite, Modular SCSS &amp; Lenis Smooth Scroll. Hosted on high-availability global CDN.
+            </p>
+            <button onClick={scrollToTop} className="back-top-btn">
+              <span>Back to Top</span>
+              <ArrowUp size={14} />
+            </button>
           </div>
         </div>
 
-        {/* Divider and Bottom Row */}
+        {/* Hairline Divider */}
+        <div className="footer-bottom-divider" />
+
+        {/* Bottom Disclaimers & Copyright Row */}
         <div className="footer-bottom-row">
-          <div className="copyright-text">
-            © {currentYear} {personalData.name}. All rights reserved.
-          </div>
-          <div className="crafted-text font-mono">
-            Designed & Built with <Code2 className="code-icon" /> React, GSAP & SCSS
+          <p className="footer-legal-copy">
+            {footerLinks.disclaimer}
+          </p>
+          <div className="footer-copyright">
+            <span>© {currentYear} {personalData.name}. All rights reserved.</span>
           </div>
         </div>
       </div>
     </footer>
   );
 };
+
+export default Footer;

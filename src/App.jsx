@@ -6,63 +6,69 @@ import { ScrollProgress } from './components/common/ScrollProgress';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 
-// Sections
+// Luxury Editorial Sections
 import { Hero } from './sections/Hero/Hero';
 import { About } from './sections/About/About';
-import { Skills } from './sections/Skills/Skills';
-import { Mindset } from './sections/Mindset/Mindset';
-import { Experience } from './sections/Experience/Experience';
+import { Competencies } from './sections/Competencies/Competencies';
+import { EngagementTiers } from './sections/EngagementTiers/EngagementTiers';
 import { Projects } from './sections/Projects/Projects';
-import { UIPlayground } from './sections/UIPlayground/UIPlayground';
-import { Stats } from './sections/Stats/Stats';
+import { TechEcosystem } from './sections/TechEcosystem/TechEcosystem';
+import { CaseStudySpotlight } from './sections/CaseStudySpotlight/CaseStudySpotlight';
 import { Testimonials } from './sections/Testimonials/Testimonials';
+import { CtaBanner } from './sections/CtaBanner/CtaBanner';
+import { Disclosures } from './sections/Disclosures/Disclosures';
 import { Contact } from './sections/Contact/Contact';
 
 export const App = () => {
   const [isLoading, setIsLoading] = useState(true);
 
-  // Initialize 60fps Lenis Smooth Scrolling
+  // Initialize Lenis Smooth Scrolling
   useLenis();
+
+  const handleOpenContact = () => {
+    const el = document.getElementById('contact');
+    if (el) {
+      const yOffset = -80;
+      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  };
 
   return (
     <div className="portfolio-app-root">
-      {/* Loading Screen Overlay */}
+      {/* Preloader */}
       {isLoading && (
         <LoadingScreen onComplete={() => setIsLoading(false)} />
       )}
 
-      {/* Desktop Interactive Custom Cursor */}
+      {/* Fluid Difference Inverted Cursor & Progress */}
       <CustomCursor />
-
-      {/* Viewport Scroll Progress Bar */}
       <ScrollProgress />
 
-      {/* Ambient Lighting & Geometric Grid Layers */}
+      {/* Ambient Grid Texture */}
       <div className="ambient-bg" aria-hidden="true">
-        <div className="glow-orb orb-1" />
-        <div className="glow-orb orb-2" />
-        <div className="glow-orb orb-3" />
         <div className="grid-pattern" />
       </div>
 
-      {/* Sticky Navigation Bar */}
-      <Navbar />
+      {/* Sticky Editorial Navigation */}
+      <Navbar onOpenContact={handleOpenContact} />
 
-      {/* Main Content Sections */}
+      {/* Main Content Flow */}
       <main className="main-content-flow">
-        <Hero />
+        <Hero onOpenContact={handleOpenContact} />
         <About />
-        <Skills />
-        <Mindset />
-        <Experience />
+        <Competencies />
+        <EngagementTiers onOpenContact={handleOpenContact} />
         <Projects />
-        <UIPlayground />
-        <Stats />
+        <TechEcosystem />
+        <CaseStudySpotlight onOpenContact={handleOpenContact} />
         <Testimonials />
+        <CtaBanner onOpenContact={handleOpenContact} />
+        <Disclosures />
         <Contact />
       </main>
 
-      {/* Global Footer */}
+      {/* Global Black Editorial Footer */}
       <Footer />
     </div>
   );

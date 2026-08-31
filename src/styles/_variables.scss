@@ -1,62 +1,62 @@
 // ==========================================
-// DESIGN SYSTEM VARIABLES & TOKENS
+// LUXURY EDITORIAL DESIGN SYSTEM VARIABLES
+// Inspired by high-craft editorial fintech/agency design
 // ==========================================
 
-// Color Palette (Dark Theme / Obsidian Futuristic)
-$bg-primary: #07090e;
-$bg-secondary: #0c0f17;
-$bg-tertiary: #131823;
-$bg-elevated: #182030;
-$bg-glass: rgba(14, 18, 28, 0.72);
-$bg-glass-card: rgba(19, 26, 40, 0.6);
-$bg-glass-hover: rgba(28, 38, 58, 0.8);
+// Primary Editorial Palette (Light / Ivory / Sand)
+$bg-primary: #FAF8F5;          // Warm canvas base
+$bg-secondary: #F3EFEA;        // Soft ivory section contrast
+$bg-tertiary: #EBE5DC;         // Card borders & soft depth
+$bg-card: #FFFFFF;             // Crisp white cards
+$bg-sand: #F2ECE4;             // Warm sandy bento card
+$bg-sand-hover: #E9E1D6;       // Bento card hover state
+$bg-glass: rgba(250, 248, 245, 0.85);
 
-// Borders & Dividers
-$border-subtle: rgba(255, 255, 255, 0.07);
-$border-medium: rgba(255, 255, 255, 0.12);
-$border-active: rgba(99, 102, 241, 0.5);
-$border-cyan-glow: rgba(6, 182, 212, 0.4);
+// Dark Editorial Accents (Footer / Dark Mode Cards)
+$bg-dark: #0E0F12;             // Deep editorial black
+$bg-dark-card: #18191E;        // Dark UI showcase card
+$bg-dark-elevated: #22242B;    // Dark elevated card
 
-// Accent Colors
-$accent-indigo: #6366f1;
-$accent-violet: #8b5cf6;
-$accent-cyan: #06b6d4;
-$accent-emerald: #10b981;
-$accent-rose: #f43f5e;
-$accent-amber: #f59e0b;
+// Hairline Borders & Dividers
+$border-subtle: rgba(18, 19, 22, 0.08);
+$border-medium: rgba(18, 19, 22, 0.15);
+$border-card: #E5E0D8;
+$border-dark: rgba(255, 255, 255, 0.1);
 
-// Gradient Accents
-$gradient-primary: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #06b6d4 100%);
-$gradient-cyan-emerald: linear-gradient(135deg, #06b6d4 0%, #10b981 100%);
-$gradient-violet-rose: linear-gradient(135deg, #8b5cf6 0%, #f43f5e 100%);
-$gradient-dark-card: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
-$gradient-glow: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.15), transparent 70%);
+// Typography Colors
+$text-primary: #121316;        // Deep ink black
+$text-secondary: #4A4D54;      // Charcoal body text
+$text-muted: #787B83;          // Subtle meta text
+$text-dim: #9EA1A8;            // Light caption text
+$text-light: #F7F6F3;          // White/Ivory text on dark surfaces
+$text-light-muted: #A0A4AB;    // Muted text on dark surfaces
 
-// Text Colors
-$text-primary: #f8fafc;
-$text-secondary: #94a3b8;
-$text-muted: #64748b;
-$text-dim: #475569;
-$text-accent: #818cf8;
+// Curated Editorial Accents
+$accent-primary: #121316;      // Primary black CTA
+$accent-blue: #1A56DB;         // Subtle editorial royal blue highlight
+$accent-terracotta: #C85A32;   // Warm terracotta highlight
+$accent-amber: #D97706;        // Warm brass / amber
 
-// Fonts
-$font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-$font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+// Gradients & Surface Overlays
+$gradient-sand: linear-gradient(180deg, #F5F0E8 0%, #EDE5D8 100%);
+$gradient-card-subtle: linear-gradient(180deg, #FFFFFF 0%, #FAF8F5 100%);
+$gradient-dark: linear-gradient(180deg, #121316 0%, #08090B 100%);
+
+// Editorial Typography
+$font-serif: 'Instrument Serif', 'Playfair Display', Georgia, serif;
+$font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 $font-mono: 'JetBrains Mono', monospace;
 
-// Shadows & Glows
-$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
-$shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.6);
-$shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.7);
-$shadow-glow-indigo: 0 0 25px rgba(99, 102, 241, 0.35);
-$shadow-glow-cyan: 0 0 25px rgba(6, 182, 212, 0.35);
-$shadow-glow-emerald: 0 0 25px rgba(16, 185, 129, 0.35);
+// Shadows (Subtle, organic luxury shadows)
+$shadow-subtle: 0 1px 3px rgba(18, 19, 22, 0.04), 0 4px 12px rgba(18, 19, 22, 0.03);
+$shadow-card: 0 4px 20px -2px rgba(18, 19, 22, 0.06);
+$shadow-hover: 0 12px 32px -4px rgba(18, 19, 22, 0.1);
+$shadow-dark: 0 16px 40px -8px rgba(0, 0, 0, 0.4);
 
 // Transitions
 $transition-fast: 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 $transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 $transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-$transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 
 // Breakpoints
 $bp-xs: 480px;

@@ -2,93 +2,114 @@
 @use 'mixins' as *;
 
 // ==========================================
-// TYPOGRAPHY SYSTEM
+// LUXURY EDITORIAL TYPOGRAPHY SYSTEM
 // ==========================================
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: $font-display;
+  font-family: $font-sans;
   color: $text-primary;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
   line-height: 1.15;
 }
 
 h1 {
-  font-size: clamp(2.5rem, 5.5vw + 1rem, 5.5rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.4rem, 4.8vw + 0.8rem, 4.4rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+
+  .serif-accent {
+    font-family: $font-serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
 }
 
 h2 {
-  font-size: clamp(2rem, 3.5vw + 0.5rem, 3.5rem);
-  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 3.5vw + 0.4rem, 3.2rem);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+
+  .serif-accent {
+    font-family: $font-serif;
+    font-style: italic;
+    font-weight: 400;
+  }
 }
 
 h3 {
-  font-size: clamp(1.4rem, 2vw + 0.4rem, 2.2rem);
+  font-size: clamp(1.35rem, 1.8vw + 0.3rem, 1.85rem);
+  letter-spacing: -0.025em;
 }
 
 h4 {
-  font-size: clamp(1.15rem, 1.2vw + 0.3rem, 1.5rem);
+  font-size: clamp(1.1rem, 1.2vw + 0.2rem, 1.35rem);
   font-weight: 600;
 }
 
 p {
   color: $text-secondary;
   font-size: 1.05rem;
-  line-height: 1.7;
+  line-height: 1.65;
   letter-spacing: -0.01em;
 }
 
-.text-gradient {
-  @include text-gradient($gradient-primary);
+.text-editorial-serif {
+  font-family: $font-serif;
+  font-style: italic;
+  font-weight: 400;
 }
 
-.text-gradient-cyan {
-  @include text-gradient($gradient-cyan-emerald);
+.text-muted {
+  color: $text-muted;
 }
 
-.text-gradient-violet {
-  @include text-gradient($gradient-violet-rose);
+.text-subtle {
+  color: $text-dim;
 }
 
 .font-mono {
   font-family: $font-mono;
 }
 
-.badge-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: 9999px;
-  font-size: 0.8rem;
-  font-family: $font-mono;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  background: rgba(99, 102, 241, 0.1);
-  border: 1px solid rgba(99, 102, 241, 0.25);
-  color: #a5b4fc;
-}
-
-.badge-status {
+// Section Label Pills (e.g. [ OVERVIEW ], [ CAPABILITIES ])
+.section-kicker {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.4rem 0.95rem;
-  border-radius: 9999px;
+  font-family: $font-sans;
   font-size: 0.82rem;
-  font-weight: 500;
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #34d399;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $text-muted;
+  margin-bottom: 1.25rem;
 
-  .status-dot {
-    width: 7px;
-    height: 7px;
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    background-color: #10b981;
-    box-shadow: 0 0 8px #10b981;
-    animation: statusPulse 2s infinite ease-in-out;
+    background-color: $text-primary;
+  }
+}
+
+// Editorial Highlighted Text Link
+.editorial-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: $text-primary;
+  border-bottom: 1.5px solid rgba(18, 19, 22, 0.3);
+  padding-bottom: 2px;
+  transition: all $transition-fast;
+
+  &:hover {
+    border-bottom-color: $text-primary;
+    gap: 0.6rem;
   }
 }

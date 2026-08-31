@@ -1,17 +1,11 @@
 import React, { useState } from 'react';
-import confetti from 'canvas-confetti';
 import { personalData } from '../../data/portfolioData';
-import { SectionTitle } from '../../components/common/SectionTitle';
-import { Button } from '../../components/common/Button';
-import { TiltCard } from '../../components/ui/TiltCard';
-import { 
-  Send, Mail, Copy, Check, Sparkles, MapPin, Calendar, MessageSquare 
-} from 'lucide-react';
-import { FaGithub, FaLinkedinIn, FaTwitter } from 'react-icons/fa';
+import { Mail, Copy, Check, ArrowUpRight, Send, MapPin, Clock } from 'lucide-react';
+import confetti from 'canvas-confetti';
 import './Contact.scss';
 
-export const Contact = () => {
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+export const Contact = ({ isOpen, onClose }) => {
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -31,186 +25,131 @@ export const Contact = () => {
       setIsSubmitting(false);
       setSubmitted(true);
       confetti({
-        particleCount: 100,
-        spread: 80,
+        particleCount: 80,
+        spread: 70,
         origin: { y: 0.6 },
-        colors: ['#6366f1', '#06b6d4', '#10b981', '#f43f5e']
+        colors: ['#121316', '#1A56DB', '#C85A32']
       });
-    }, 1000);
+    }, 800);
   };
 
   return (
-    <section id="contact" className="contact-section section-spacing">
+    <section id="contact" className="editorial-contact-section section-spacing">
       <div className="container">
-        <SectionTitle
-          badge="Initiate Dialogue"
-          title="Have an ambitious idea?"
-          highlight="Let's build something great."
-          subtitle="Whether you're looking for a Senior React Engineer, custom design system, or a high-craft product frontend—my inbox is open."
-          align="center"
-        />
+        <div className="contact-editorial-layout">
+          {/* Left Column: Direct Inquiries Info */}
+          <div className="contact-editorial-info">
+            <span className="section-kicker">Direct Communication</span>
+            <h2 className="contact-title">
+              Let's build something <span className="serif-accent">remarkable</span>
+            </h2>
+            <p className="contact-lead">
+              Have a prospective project, architectural challenge, or design system initiative? Reach out directly via the form or inbox.
+            </p>
 
-        <div className="contact-grid">
-          {/* Left Column: Direct Info & Quick Copy */}
-          <div className="contact-info-col">
-            <TiltCard maxTilt={6} className="contact-info-tilt" glowColor="rgba(99, 102, 241, 0.2)">
-              <div className="contact-info-card glow-card">
-                <div className="info-card-top">
-                  <div className="availability-pill">
-                    <span className="status-dot" />
-                    <span className="font-mono">Available for New Projects</span>
-                  </div>
-                  <h3 className="info-headline">Direct Channels</h3>
-                  <p className="info-sub">Feel free to reach out via email, LinkedIn, or schedule a technical chat.</p>
-                </div>
-
-                {/* Email Copy Card */}
-                <div className="email-copy-box">
-                  <div className="email-meta">
-                    <span className="label font-mono">PRIMARY INBOX</span>
-                    <span className="email-text font-mono">{personalData.email}</span>
-                  </div>
-                  <button 
-                    className="copy-btn" 
-                    onClick={handleCopyEmail}
-                    title="Copy Email Address"
-                    data-cursor="hover"
-                  >
-                    {copiedEmail ? <Check className="copied-icon" /> : <Copy />}
-                    <span className="font-mono">{copiedEmail ? 'Copied!' : 'Copy'}</span>
-                  </button>
-                </div>
-
-                {/* Location & Timezone */}
-                <div className="info-details-list font-mono">
-                  <div className="info-detail-item">
-                    <MapPin className="item-icon" />
-                    <span>{personalData.location}</span>
-                  </div>
-                  <div className="info-detail-item">
-                    <Calendar className="item-icon" />
-                    <span>Response Time: Sub 24 Hours</span>
-                  </div>
-                </div>
-
-                {/* Social Connect Buttons */}
-                <div className="info-social-links">
-                  <a href={personalData.github} target="_blank" rel="noreferrer" className="social-box" data-cursor="hover">
-                    <FaGithub />
-                    <span className="font-mono">GitHub</span>
-                  </a>
-                  <a href={personalData.linkedin} target="_blank" rel="noreferrer" className="social-box" data-cursor="hover">
-                    <FaLinkedinIn />
-                    <span className="font-mono">LinkedIn</span>
-                  </a>
-                  <a href={personalData.twitter} target="_blank" rel="noreferrer" className="social-box" data-cursor="hover">
-                    <FaTwitter />
-                    <span className="font-mono">Twitter</span>
-                  </a>
-                </div>
+            {/* Email Copy Card */}
+            <div className="editorial-email-card">
+              <div className="email-meta-info">
+                <span className="label-kicker font-mono">PRIMARY INBOX</span>
+                <span className="email-text">{personalData.email}</span>
               </div>
-            </TiltCard>
+              <button 
+                className="copy-pill-btn"
+                onClick={handleCopyEmail}
+                title="Copy Email Address"
+              >
+                {copiedEmail ? <Check size={14} /> : <Copy size={14} />}
+                <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
+              </button>
+            </div>
+
+            <div className="contact-meta-points">
+              <div className="meta-point">
+                <MapPin size={16} className="meta-icon" />
+                <span>{personalData.location}</span>
+              </div>
+              <div className="meta-point">
+                <Clock size={16} className="meta-icon" />
+                <span>Typical response time: Under 12 hours</span>
+              </div>
+            </div>
           </div>
 
-          {/* Right Column: Interactive Form */}
-          <div className="contact-form-col">
-            <div className="contact-form-wrapper glow-card">
-              {submitted ? (
-                <div className="form-success-message">
-                  <div className="success-icon-box">
-                    <Sparkles className="spark-icon" />
-                  </div>
-                  <h3 className="success-title">Message Transmitted!</h3>
-                  <p className="success-desc">
-                    Thank you for reaching out, {formData.name}. I've received your note and will get back to you shortly.
-                  </p>
-                  <Button
-                    variant="outline"
-                    size="md"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setFormData({ name: '', email: '', subject: '', message: '' });
-                    }}
-                  >
-                    Send Another Message
-                  </Button>
+          {/* Right Column: Clean Editorial Form */}
+          <div className="contact-form-card">
+            {submitted ? (
+              <div className="form-success-state">
+                <div className="success-icon-wrap">
+                  <Check size={28} />
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="contact-form">
-                  <h3 className="form-title">Send a Direct Message</h3>
+                <h3>Message Dispatched</h3>
+                <p>Thank you for reaching out. I'll review your project details and respond promptly.</p>
+                <button 
+                  className="btn-pill-primary"
+                  onClick={() => {
+                    setSubmitted(false);
+                    setFormData({ name: '', email: '', message: '' });
+                  }}
+                >
+                  <span>Send Another Message</span>
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="editorial-form">
+                <div className="form-field-group">
+                  <label htmlFor="contact-name" className="field-label">Your Name or Organization</label>
+                  <input 
+                    id="contact-name"
+                    type="text" 
+                    placeholder="e.g. Alex Morgan"
+                    className="editorial-input"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    required
+                  />
+                </div>
 
-                  <div className="form-row-dual">
-                    {/* Name */}
-                    <div className="form-group">
-                      <label className="form-label font-mono">Your Name *</label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="Alex Parker"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="form-input"
-                      />
-                    </div>
+                <div className="form-field-group">
+                  <label htmlFor="contact-email" className="field-label">Email Address</label>
+                  <input 
+                    id="contact-email"
+                    type="email" 
+                    placeholder="alex@company.com"
+                    className="editorial-input"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    required
+                  />
+                </div>
 
-                    {/* Email */}
-                    <div className="form-group">
-                      <label className="form-label font-mono">Your Email *</label>
-                      <input
-                        type="email"
-                        required
-                        placeholder="alex@company.com"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="form-input"
-                      />
-                    </div>
-                  </div>
+                <div className="form-field-group">
+                  <label htmlFor="contact-message" className="field-label">Project Scope &amp; Timeline</label>
+                  <textarea 
+                    id="contact-message"
+                    rows="4" 
+                    placeholder="Tell me about your product requirements, stack, and goals..."
+                    className="editorial-textarea"
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    required
+                  />
+                </div>
 
-                  {/* Subject */}
-                  <div className="form-group">
-                    <label className="form-label font-mono">Project Scope / Subject</label>
-                    <input
-                      type="text"
-                      placeholder="e.g. React Frontend Development / UI Consultation"
-                      value={formData.subject}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className="form-input"
-                    />
-                  </div>
-
-                  {/* Message */}
-                  <div className="form-group">
-                    <label className="form-label font-mono">Project Details *</label>
-                    <textarea
-                      required
-                      rows={5}
-                      placeholder="Tell me about your product vision, tech requirements, and timeline..."
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="form-textarea"
-                    />
-                  </div>
-
-                  {/* Submit Button */}
-                  <Button
-                    type="submit"
-                    variant="glow"
-                    size="lg"
-                    disabled={isSubmitting}
-                    icon={<Send />}
-                    magnetic={true}
-                    style={{ width: '100%' }}
-                    data-cursor="hover"
-                  >
-                    {isSubmitting ? 'Transmitting Message...' : 'Transmit Message'}
-                  </Button>
-                </form>
-              )}
-            </div>
+                <button 
+                  type="submit" 
+                  className="btn-pill-primary submit-btn"
+                  disabled={isSubmitting}
+                >
+                  <span>{isSubmitting ? 'Dispatching...' : 'Send Inquiry'}</span>
+                  <ArrowUpRight size={16} />
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </div>
     </section>
   );
 };
+
+export default Contact;

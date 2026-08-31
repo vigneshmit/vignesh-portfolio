@@ -1,87 +1,74 @@
 @use '../../styles/variables' as *;
 
-.custom-cursor-dot {
+// ==========================================
+// CELESTIAL STAR ✦ & STARDUST TRAIL CURSOR
+// ==========================================
+
+.cursor-stardust-canvas {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  background: #ffffff;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  margin-top: -4px;
-  margin-left: -4px;
-  transition: opacity 0.2s ease, transform 0.05s linear;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
-
-  &.hover {
-    opacity: 0;
-  }
-
-  &.view, &.open {
-    opacity: 0;
-  }
-}
-
-.custom-cursor-follower {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 36px;
-  height: 36px;
-  border: 1.5px solid rgba(99, 102, 241, 0.6);
-  background: rgba(99, 102, 241, 0.04);
-  border-radius: 50%;
+  inset: 0;
   pointer-events: none;
   z-index: 9998;
-  margin-top: -18px;
-  margin-left: -18px;
-  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              background 0.3s ease,
-              border-color 0.3s ease,
-              margin 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.12s ease-out;
+  width: 100vw;
+  height: 100vh;
+}
+
+.celestial-star-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  margin-left: -14px;
+  will-change: transform;
+  transition: scale 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
-  &.hover {
-    width: 52px;
-    height: 52px;
-    margin-top: -26px;
-    margin-left: -26px;
-    background: rgba(99, 102, 241, 0.15);
-    border-color: rgba(99, 102, 241, 0.9);
-    backdrop-filter: blur(2px);
+  .star-symbol {
+    font-size: 1.15rem;
+    color: #121316;
+    line-height: 1;
+    display: inline-block;
+    filter: drop-shadow(0 2px 4px rgba(18, 19, 22, 0.15));
+    transition: transform 0.3s ease, color 0.2s ease;
+    animation: gentleSpin 10s linear infinite;
   }
 
-  &.view, &.open {
-    width: 80px;
-    height: 80px;
-    margin-top: -40px;
-    margin-left: -40px;
-    background: rgba(99, 102, 241, 0.92);
-    border-color: rgba(255, 255, 255, 0.8);
-    box-shadow: 0 0 25px rgba(99, 102, 241, 0.6);
-    backdrop-filter: blur(4px);
+  // Hover over clickable items
+  &.hovered {
+    scale: 1.6;
 
-    .cursor-label {
-      opacity: 1;
-      transform: scale(1);
+    .star-symbol {
+      color: $accent-blue;
+      filter: drop-shadow(0 0 8px rgba(26, 86, 219, 0.5));
+      transform: rotate(45deg);
     }
   }
 
-  .cursor-label {
-    opacity: 0;
-    transform: scale(0.6);
-    color: #ffffff;
-    font-size: 0.72rem;
-    font-family: $font-mono;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    user-select: none;
+  // On click
+  &.clicked {
+    scale: 0.8;
+  }
+}
+
+@keyframes gentleSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Disable on touch screens
+@media (hover: none) and (pointer: coarse) {
+  .cursor-stardust-canvas,
+  .celestial-star-cursor {
+    display: none !important;
   }
 }

@@ -1,147 +1,67 @@
-import React from 'react';
-import { personalData, statsData } from '../../data/portfolioData';
-import { SectionTitle } from '../../components/common/SectionTitle';
-import { TiltCard } from '../../components/ui/TiltCard';
-import { AnimatedCounter } from '../../components/ui/AnimatedCounter';
-import { TechBadge } from '../../components/common/TechBadge';
-import { 
-  UserCheck, Sparkles, Layers, Gauge, Code, MapPin, CheckCircle2, Fingerprint 
-} from 'lucide-react';
-import { FaReact, FaGithub, FaLinkedinIn } from 'react-icons/fa';
+import React, { useState } from 'react';
+import { philosophyPillars } from '../../data/portfolioData';
+import { ChevronDown, ArrowRight } from 'lucide-react';
 import './About.scss';
 
 export const About = () => {
+  const [activeItem, setActiveItem] = useState(0);
+
   return (
-    <section id="about" className="about-section section-spacing">
+    <section id="philosophy" className="editorial-philosophy-section section-spacing">
       <div className="container">
-        <SectionTitle
-          badge="About The Engineer"
-          title="Bridging the gap between"
-          highlight="complex code &amp; human delight"
-          subtitle="Engineering robust frontend architectures with an obsessive eye for typography, spacing, and micro-motion."
-          align="left"
-        />
-
-        <div className="about-grid">
-          {/* Left Column: Narrative & Values */}
-          <div className="about-narrative-col">
-            <div className="narrative-card glow-card">
-              <h3 className="narrative-headline">
-                I build products where <span className="text-gradient">aesthetics meet engineering rigor</span>.
-              </h3>
-              
-              <p className="narrative-paragraph">
-                {personalData.about.story}
-              </p>
-
-              <p className="narrative-paragraph">
-                {personalData.about.philosophy}
-              </p>
-
-              {/* Core Pillars */}
-              <div className="about-pillars-grid">
-                <div className="pillar-item">
-                  <div className="pillar-icon-box">
-                    <Layers className="pillar-icon" />
-                  </div>
-                  <div className="pillar-info">
-                    <h4 className="pillar-title">Component Architecture</h4>
-                    <p className="pillar-desc">Modular, typed-checked React primitives designed for high reusability and atomic scaling.</p>
-                  </div>
-                </div>
-
-                <div className="pillar-item">
-                  <div className="pillar-icon-box">
-                    <Gauge className="pillar-icon" />
-                  </div>
-                  <div className="pillar-info">
-                    <h4 className="pillar-title">Performance-First</h4>
-                    <p className="pillar-desc">Sub-second load times, 100 Core Web Vitals, zero unnecessary re-renders, and optimized asset pipelines.</p>
-                  </div>
-                </div>
-
-                <div className="pillar-item">
-                  <div className="pillar-icon-box">
-                    <Sparkles className="pillar-icon" />
-                  </div>
-                  <div className="pillar-info">
-                    <h4 className="pillar-title">Fluid Motion Design</h4>
-                    <p className="pillar-desc">Choreographed GSAP ScrollTriggers and spring-based Framer Motion interactions that feel tactile.</p>
-                  </div>
-                </div>
-              </div>
+        <div className="philosophy-grid">
+          {/* Left Column: Heading & Context */}
+          <div className="philosophy-headline-col">
+            <span className="section-kicker">Core Principles</span>
+            <h2 className="philosophy-main-title">
+              Designed for the next generation of <span className="serif-accent">builders, founders</span>, and product teams.
+            </h2>
+            <p className="philosophy-lead-paragraph">
+              Modern digital products cannot afford friction. I build with an unyielding standard of architectural integrity, bulletproof state logic, and visual elegance.
+            </p>
+            <div className="philosophy-badge-list">
+              <span className="pill-badge">Zero Style Drift</span>
+              <span className="pill-badge">60 FPS Motion</span>
+              <span className="pill-badge">WCAG AAA Accessible</span>
             </div>
           </div>
 
-          {/* Right Column: 3D Developer Spec Card */}
-          <div className="about-card-col">
-            <TiltCard maxTilt={10} className="profile-spec-tilt" glowColor="rgba(6, 182, 212, 0.25)">
-              <div className="developer-spec-card">
-                {/* Card Header with Avatar / Monogram */}
-                <div className="spec-card-header">
-                  <div className="developer-avatar-box">
-                    <div className="avatar-monogram font-mono">
-                      <span>AM</span>
+          {/* Right Column: Interactive Numbered Accordion / List */}
+          <div className="philosophy-pillars-col">
+            {philosophyPillars.map((pillar, idx) => {
+              const isOpen = activeItem === idx;
+              return (
+                <div 
+                  key={pillar.id}
+                  className={`philosophy-pillar-card ${isOpen ? 'active' : ''}`}
+                  onClick={() => setActiveItem(isOpen ? -1 : idx)}
+                >
+                  <div className="pillar-header">
+                    <div className="pillar-index-badge">
+                      <span className="pillar-num">{pillar.id}</span>
+                      <h3 className="pillar-title">{pillar.title}</h3>
                     </div>
-                    <div className="avatar-beacon" title="Live System Online" />
+                    <span className={`pillar-toggle-icon ${isOpen ? 'open' : ''}`}>
+                      <ChevronDown size={18} />
+                    </span>
                   </div>
 
-                  <div className="developer-meta">
-                    <h4 className="spec-name font-mono">{personalData.name}</h4>
-                    <span className="spec-title font-mono">{personalData.role}</span>
-                    <div className="spec-location">
-                      <MapPin className="pin-icon" />
-                      <span>{personalData.location}</span>
+                  {isOpen && (
+                    <div className="pillar-content">
+                      <p className="pillar-desc">{pillar.description}</p>
+                      <div className="pillar-footer">
+                        <span className="pillar-tag">{pillar.badge}</span>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
-
-                {/* Live System Specs */}
-                <div className="spec-metrics-box font-mono">
-                  <div className="metric-row">
-                    <span className="metric-label">STATUS:</span>
-                    <span className="metric-value status-online">● ACTIVE &amp; AVAILABLE</span>
-                  </div>
-                  <div className="metric-row">
-                    <span className="metric-label">SPECIALTY:</span>
-                    <span className="metric-value text-gradient-cyan">React.js &bull; GSAP &bull; UI/UX</span>
-                  </div>
-                  <div className="metric-row">
-                    <span className="metric-label">EXPERIENCE:</span>
-                    <span className="metric-value"><AnimatedCounter end={5} suffix="+ Years" duration={1800} /></span>
-                  </div>
-                  <div className="metric-row">
-                    <span className="metric-label">PROJECTS:</span>
-                    <span className="metric-value"><AnimatedCounter end={35} suffix="+ Shipped" duration={2000} /></span>
-                  </div>
-                </div>
-
-                {/* Highlights Tags */}
-                <div className="spec-tags-section">
-                  <span className="tags-heading font-mono">CORE CAPABILITIES</span>
-                  <div className="spec-tags-wrap">
-                    <TechBadge name="React.js" />
-                    <TechBadge name="GSAP Motion" />
-                    <TechBadge name="Design Systems" />
-                    <TechBadge name="Vite / Bundling" />
-                    <TechBadge name="SCSS &amp; CSS3" />
-                    <TechBadge name="UI Performance" />
-                  </div>
-                </div>
-
-                {/* Card Footer Verification */}
-                <div className="spec-card-footer font-mono">
-                  <div className="verification-badge">
-                    <Fingerprint className="fingerprint-icon" />
-                    <span>VERIFIED FRONTEND CRAFT</span>
-                  </div>
-                  <FaReact className="spec-react-badge" />
-                </div>
-              </div>
-            </TiltCard>
+              );
+            })}
           </div>
         </div>
       </div>
     </section>
   );
 };
+
+export default About;
