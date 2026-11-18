@@ -1,63 +1,71 @@
 import React, { useState } from 'react';
 import { featuredProjects } from '../../data/portfolioData';
 import { ArrowUpRight, ExternalLink, X } from 'lucide-react';
+import { useScrollReveal } from '../../hooks/useScrollReveal';
+import { TiltCard } from '../../components/ui/TiltCard';
 import './Projects.scss';
 
 export const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
+  const containerRef = useScrollReveal();
 
   return (
-    <section id="projects" className="editorial-projects-section section-spacing">
+    <section id="projects" ref={containerRef} className="editorial-projects-section section-spacing">
       <div className="container">
         {/* Section Heading */}
         <div className="projects-header-row">
           <div>
-            <span className="section-kicker">Selected Work</span>
-            <h2 className="projects-title">
+            <h2 className="projects-title reveal-fade-up">
               Meet the products <span className="serif-accent">&amp; platforms</span>
             </h2>
           </div>
-          <p className="projects-subtitle">
+          <p className="projects-subtitle reveal-fade-up">
             A curated selection of high-impact web applications, real-time terminals, and design systems.
           </p>
         </div>
 
-        {/* 3-Column Projects Grid matching reference */}
+        {/* 3-Column Projects Grid with Staggered 3D Tilt */}
         <div className="projects-3col-grid">
           {featuredProjects.map((project) => (
-            <div 
+            <TiltCard 
               key={project.id} 
-              className="project-editorial-card"
-              onClick={() => setSelectedProject(project)}
+              maxTilt={6} 
+              glowColor="rgba(18, 19, 22, 0.05)"
+              className="reveal-stagger-card"
             >
-              <div className="card-header-meta">
-                <span className="project-category">{project.category}</span>
-                <h3 className="project-name">{project.title}</h3>
-                <span className="project-client">{project.client} • {project.role}</span>
-              </div>
+              <div 
+                className="project-editorial-card"
+                onClick={() => setSelectedProject(project)}
+              >
+                <div className="card-header-meta">
+                  <span className="project-category">{project.category}</span>
+                  <h3 className="project-name">{project.title}</h3>
+                  <span className="project-client">{project.client} • {project.role}</span>
+                </div>
 
-              <div className="project-photo-box">
-                <img 
-                  src={project.image} 
-                  alt={project.title}
-                  className="editorial-img project-photo"
-                  loading="lazy"
-                />
-                <div className="photo-hover-pill">
-                  <span>View Details</span>
-                  <ArrowUpRight size={14} />
+                <div className="project-photo-box">
+                  <img 
+                    src={project.image} 
+                    alt={project.title}
+                    className="editorial-img project-photo"
+                    loading="lazy"
+                  />
+                  <div className="photo-hover-pill">
+                    <span>View Details</span>
+                    <ArrowUpRight size={14} />
+                  </div>
+                </div>
+
+                <div className="card-footer-details">
+                  <p className="project-summary">{project.description}</p>
+                  <div className="project-tech-tags">
+                    {project.tags.map((tag, idx) => (
+                      <span key={idx} className="tag-chip">{tag}</span>
+                    ))}
+                  </div>
                 </div>
               </div>
-
-              <div className="card-footer-details">
-                <p className="project-summary">{project.description}</p>
-                <div className="project-tech-tags">
-                  {project.tags.map((tag, idx) => (
-                    <span key={idx} className="tag-chip">{tag}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
+            </TiltCard>
           ))}
         </div>
 

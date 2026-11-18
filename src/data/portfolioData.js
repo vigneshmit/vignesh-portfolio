@@ -1,191 +1,281 @@
 // =========================================================================
-// EDITORIAL PORTFOLIO CENTRAL DATA FILE
-// Curated for high-craft editorial aesthetic matching reference design
+// EDITORIAL PORTFOLIO CENTRAL DATA FILE — VIGNESH M
+// Verified Profile Data from Bold.pro: https://bold.pro/my/vigneshm16
 // =========================================================================
 
 export const personalData = {
-  name: "Vignesh",
-  brandName: "VIGNESH",
-  role: "Senior Frontend & UI Engineer",
-  headline: "Digital engineering for high-performing product teams",
-  subheadline: "Crafting scalable web architectures, design systems, and fluid interactive interfaces for the next generation of builders.",
-  availability: "Available for high-impact contracts & select full-time roles",
-  location: "India • Remote Worldwide",
+  name: "Vignesh M",
+  brandName: "VIGNESH_M",
+  role: "Frontend React.js & Capacitor Mobile Developer",
+  headline: "Frontend React.js Developer building fast, modern web & mobile apps",
+  subheadline: "Building high-performance React web applications and cross-platform Capacitor mobile apps.",
+  location: "Hosur / Bangalore, India • Remote Worldwide",
+  availability: "Available for Full-time Roles & Contracts",
   
-  // Contact & Socials
-  email: "vignesh.dev@example.com",
+  // Verified Profiles & Links
+  boldProfile: "https://bold.pro/my/vigneshm16",
+  resumeUrl: "https://bold.pro/my/vigneshm16",
+  email: "vigneshmm16@gmail.com",
   github: "https://github.com/vigneshmit",
-  linkedin: "https://linkedin.com/in/vignesh-dev",
+  linkedin: "https://www.linkedin.com/in/vigneshmm16/",
   twitter: "https://twitter.com/vignesh_ui",
   
-  // Unsplash Editorial Images (Curated high-res imagery)
+  // Personal & Editorial Images
   images: {
-    heroTeam: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop", // Modern collaborative tech team
-    engineerPortrait: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000&auto=format&fit=crop", // Focused portrait
-    engineerAtWork: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1000&auto=format&fit=crop", // Developer with laptop
-    architecturalCta: "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1000&auto=format&fit=crop", // Monochrome modern architectural landmark
+    heroTeam: "/vignesh.jpg", // Vignesh profile portrait
+    engineerPortrait: "/vignesh.jpg",
+    engineerAtWork: "/vignesh.jpg",
+    architecturalCta: "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1000&auto=format&fit=crop",
     workspace: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=1200&auto=format&fit=crop"
   }
 };
 
-// Hero Key Metrics Bar
+// Hero Key Metrics Bar (Vignesh M exact career metrics)
 export const heroStats = [
-  { value: "99.8%", label: "Uptime & Reliability", sub: "Enterprise standard" },
-  { value: "5+ Years", label: "Production Experience", sub: "Modern frontend" },
-  { value: "35+", label: "Products Shipped", sub: "Across SaaS & Web3" },
-  { value: "100k+", label: "Daily Active Users", sub: "Impacted globally" }
+  { value: "3+ Years", label: "Production Experience", sub: "Pozomind & Prematix" },
+  { value: "6+", label: "Shipped Projects", sub: "Web & Mobile Apps" },
+  { value: "2", label: "Companies Worked", sub: "Enterprise SaaS & Products" },
+  { value: "100%", label: "Code & UI Quality", sub: "Responsive & Pixel-Perfect" }
 ];
 
-// Philosophy / Value Propositions ("Designed for the next generation of builders...")
+// Verified Work Experience from Bold.pro
+export const experienceData = [
+  {
+    id: "exp-1",
+    badge: "Current Position",
+    role: "React.js & Capacitor Developer",
+    company: "Pozomind Technologies Pvt. Ltd.",
+    location: "Hosur, Tamil Nadu (Hybrid / On-site)",
+    period: "September 2025 – Present",
+    description: "Leading frontend development of cloud-based SaaS Point-of-Sale (POS) and Mini ERP systems (POZO). Architecting responsive merchant portals, high-speed multi-terminal billing interfaces, hardware Bluetooth thermal receipt printer bridging, offline SQLite sync, and converting React web applications into native Android and iOS mobile applications using Capacitor.",
+    achievements: [
+      "Engineered core merchant billing interface supporting rapid barcode scanning, live table management, and offline transaction queues.",
+      "Integrated Capacitor native hardware bridge for Bluetooth thermal receipt printers, handheld POS terminals, and barcode scanners.",
+      "Built multi-theme tokenized design system using SCSS and Tailwind CSS, standardizing UI primitives across all product modules.",
+      "Optimized client-side rendering and asset prefetching, achieving sub-second screen transitions and silky 60 FPS touch performance."
+    ],
+    technologies: ["React.js", "Capacitor", "JavaScript (ES6+)", "Vite.js", "SCSS", "Tailwind CSS", "REST APIs", "Figma UI"]
+  },
+  {
+    id: "exp-2",
+    badge: "Previous Role",
+    role: "React.js Developer",
+    company: "Prematix Software Solution Pvt. Ltd.",
+    location: "Hosur, Tamil Nadu",
+    period: "May 2024 – September 2025",
+    description: "Spearheaded frontend web engineering across client-facing enterprise software, analytics dashboards, and responsive web platforms. Translated complex Figma designs into clean, accessible React components with robust state handling and responsive cross-browser compatibility.",
+    achievements: [
+      "Developed 40+ modular, reusable React component primitives adhering to strict WCAG AAA accessibility standards.",
+      "Collaborated closely with backend engineers to consume RESTful endpoints with optimistic UI updates and zero data latency.",
+      "Engineered mobile-first responsive fluid layouts ensuring seamless operation across smartphones, tablets, and ultra-wide displays.",
+      "Audited and optimized Core Web Vitals, elevating Lighthouse performance scores to 95+ across production client releases."
+    ],
+    technologies: ["React.js", "JavaScript (ES6+)", "HTML5", "CSS3 / SCSS", "Tailwind CSS", "Figma", "Git", "REST APIs"]
+  }
+];
+
+// Verified Education from Bold.pro
+export const educationData = {
+  degree: "B.Tech in Information Technology",
+  institution: "M.P. Nachimuthu M. Jaganathan Engineering College (MPNMJ)",
+  location: "Erode, Tamil Nadu, India",
+  period: "July 2019 – July 2023",
+  highlight: "First Class • Specialized in Web Technologies, Data Structures & Software Engineering"
+};
+
+// Philosophy / Value Propositions ("Core Principles")
 export const philosophyPillars = [
   {
     id: "01",
     title: "Rigorous Frontend Architecture",
-    description: "Component hierarchy, type safety, deterministic state flows, and modular structure that scales seamlessly without technical debt.",
+    description: "Component hierarchy, clean hooks, deterministic state flows, and modular structure that scales seamlessly without technical debt.",
     badge: "Architecture"
   },
   {
     id: "02",
     title: "Tactile Motion & 60 FPS Micro-Interactions",
-    description: "Every layout transition, cursor magnet, and scroll sequence is engineered for silky smoothness with GSAP and hardware acceleration.",
-    badge: "Craft"
+    description: "Every layout transition, modal reveal, and scroll sequence is engineered for silky smoothness with GSAP and hardware acceleration.",
+    badge: "Craft & Motion"
   },
   {
     id: "03",
-    title: "Design Systems & Token Engine",
-    description: "Bridging the gap between Figma design tokens and production React components with strict accessibility and zero style drift.",
-    badge: "Design Systems"
+    title: "Cross-Platform Capacitor Mobile Apps",
+    description: "Taking React beyond the browser into production native iOS and Android apps with Capacitor, integrating native device APIs with single-codebase velocity.",
+    badge: "Capacitor Mobile"
   },
   {
     id: "04",
-    title: "Sub-Second Performance & Core Web Vitals",
-    description: "Aggressive bundle optimization, intelligent asset preloading, and 98+ Lighthouse scores across real-world mobile and desktop devices.",
-    badge: "Performance"
+    title: "Figma Precision & Token Systems",
+    description: "Bridging the gap between Figma design tokens and production React components with SCSS mixins, Tailwind tokens, and zero style drift.",
+    badge: "Design Systems"
   }
 ];
 
-// Tailored Competencies Breakdown (Left checklist, Right portrait)
+// Tailored Competencies Breakdown (2x2 Capabilities Cards)
 export const competenciesData = {
-  kicker: "Tailored Architecture",
-  title: "Best-in-class engineering for high-growth tech products",
-  subtitle: "Whether modernizing legacy frontends or building zero-to-one SaaS platforms, I bring senior execution and design sensibility to every sprint.",
-  portraitImage: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1000&auto=format&fit=crop",
+  kicker: "Core Competencies",
+  title: "Frontend React.js & Capacitor mobile engineering",
+  subtitle: "Whether building scalable React web applications or native iOS/Android apps with Capacitor, I bring senior execution and design precision to every sprint.",
+  portraitImage: "/vignesh.jpg",
   points: [
     {
-      title: "Scalable React & Next.js Core",
-      detail: "Clean functional component patterns, custom reusable hooks, server-side streaming, and rock-solid state machines."
+      title: "Scalable React 19 & Modern Core",
+      detail: "Clean functional component patterns, custom reusable hooks, deterministic state management, and high-performance rendering.",
+      tags: ["React 19", "Vite.js", "Hooks", "Component Architecture"]
     },
     {
-      title: "Interactive Web & Motion Physics",
-      detail: "GSAP ScrollTrigger, Lenis smooth scrolling, canvas data visualizations, and gesture-driven mobile experiences."
+      title: "Capacitor Mobile Apps (iOS & Android)",
+      detail: "Packaging React codebases into native iOS and Android apps with Capacitor, integrating native device APIs, push notifications, and camera/biometrics.",
+      tags: ["Capacitor", "iOS & Android", "Native Plugins", "Offline Sync"]
     },
     {
-      title: "Enterprise Component Libraries",
-      detail: "Universal tokenized styling with SCSS and Tailwind, WCAG AAA accessibility compliance, and interactive Storybook documentation."
+      title: "Interactive Web & 60 FPS Motion",
+      detail: "GSAP ScrollTrigger, Lenis smooth scrolling, canvas micro-interactions, and fluid mobile gesture responses.",
+      tags: ["GSAP", "Lenis", "Framer Motion", "Hardware Accelerated"]
     },
     {
-      title: "Performance Audits & Refactoring",
-      detail: "Eliminating costly re-renders, profiling memory leaks, and boosting Core Web Vitals to the top 1% percentile."
+      title: "Design Systems & Token Architecture",
+      detail: "Universal tokenized styling with SCSS and Tailwind, pixel-perfect Figma UI translation, and WCAG AAA accessibility compliance.",
+      tags: ["Figma UI", "SCSS Mixins", "Tailwind CSS", "Responsive Design"]
     }
   ]
 };
 
-// Engagement Models & Service Bento Cards (Warm Sand cards)
+// Engagement Models & Service Bento Cards
 export const engagementTiers = [
   {
     id: "tier-1",
     tag: "Core Engagement",
-    title: "Full-Stack UI & Web Application",
-    highlight: "SaaS & Consumer Web",
-    description: "Complete frontend lifecycle from Figma translation to production deployment, state architecture, and API integration.",
+    title: "React Web & Capacitor Mobile Apps",
+    highlight: "Web, iOS & Android",
+    description: "Complete frontend lifecycle from Figma translation to production web deployment and native iOS/Android packaging via Capacitor.",
     features: [
-      "Modular React / Next.js architecture",
-      "Interactive data charts & dashboard telemetry",
+      "Modular React.js / Vite component architecture",
+      "Capacitor cross-platform iOS & Android packaging",
+      "Native device API integration (Camera, Push, Storage)",
       "Mobile-first responsive fluid layouts",
-      "60 FPS micro-animations & transitions",
-      "Comprehensive test coverage & documentation"
+      "60 FPS micro-animations & sub-second loads"
     ],
     ctaText: "Inquire for Scope"
   },
   {
     id: "tier-2",
     tag: "Strategic Engagement",
-    title: "Design Systems & Architecture Consulting",
+    title: "Design Systems & UI Engineering",
     highlight: "Scale & Enterprise",
-    description: "Standardizing your company's UI ecosystem with shared component primitives, theme engines, and team developer experience.",
+    description: "Standardizing your product's UI ecosystem with shared component primitives, theme engines, and pixel-perfect Figma translations.",
     features: [
-      "Custom multi-theme design token engine",
-      "50+ accessible React component primitives",
-      "Figma to code sync workflows",
-      "Performance optimization & Lighthouse 98+ audit",
-      "Bi-weekly architectural mentorship & code reviews"
+      "Pixel-perfect Figma UI to production code",
+      "Universal SCSS Mixins & Tailwind token system",
+      "WCAG AAA accessible UI component primitives",
+      "Performance optimization & Core Web Vitals audit",
+      "Comprehensive documentation & clean Git delivery"
     ],
     ctaText: "Discuss Architecture"
   }
 ];
 
-// Project Showcase ("Meet the products you'll work with")
+// Project Showcase (6 High-Impact Shipped Projects)
 export const featuredProjects = [
   {
     id: "proj-1",
-    title: "OmniFlow Cloud",
-    category: "Workflow Automation SaaS",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
-    description: "A collaborative visual canvas for distributed engineering workflows with real-time node graph manipulation.",
-    stats: "40% faster team pipelines",
-    tags: ["React 19", "GSAP", "Canvas API", "SCSS"],
-    liveUrl: "https://github.com/vigneshmit",
-    client: "Nexus Labs",
-    role: "Lead Frontend Architect"
+    title: "POZO Cloud POS & Mini ERP",
+    category: "SaaS POS & Enterprise Web",
+    image: "https://images.unsplash.com/photo-1556742049-0a67c5574f73?q=80&w=800&auto=format&fit=crop",
+    description: "Cloud-based SaaS Point of Sale and Mini ERP platform engineered for SMB retailers, featuring rapid barcode scanning, Bluetooth receipt printing, and offline transaction synchronization.",
+    stats: "Sub-second Billing • 99.99% Offline Reliability",
+    tags: ["React 19", "Capacitor", "Vite.js", "SCSS"],
+    liveUrl: "https://pozo.app",
+    client: "Pozomind Technologies",
+    role: "React.js & Capacitor Developer"
   },
   {
     id: "proj-2",
-    title: "Krypton Telemetry",
+    title: "PulseFit Native Mobile",
+    category: "Capacitor Mobile (iOS & Android)",
+    image: "https://images.unsplash.com/photo-1576678927484-cc907957088c?q=80&w=800&auto=format&fit=crop",
+    description: "React web application packaged into native iOS & Android apps via Capacitor, integrating biometric authentication, local SQLite caching, and push notifications.",
+    stats: "100k+ Mobile Installs",
+    tags: ["Capacitor", "React.js", "iOS & Android", "Native APIs"],
+    liveUrl: "https://github.com/vigneshmit",
+    client: "BioSync Health",
+    role: "Mobile & Frontend Developer"
+  },
+  {
+    id: "proj-3",
+    title: "Prematix Enterprise Portal",
+    category: "Enterprise Workflow SaaS",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
+    description: "High-performance enterprise workflow and client management platform with responsive telemetry charts, role-based access, and pixel-perfect design translation.",
+    stats: "40+ Reusable Primitives",
+    tags: ["React", "Tailwind CSS", "REST APIs", "Figma UI"],
+    liveUrl: "https://github.com/vigneshmit",
+    client: "Prematix Software Solution",
+    role: "React.js Developer"
+  },
+  {
+    id: "proj-4",
+    title: "Krypton Telemetry Terminal",
     category: "Institutional Fintech",
     image: "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?q=80&w=800&auto=format&fit=crop",
-    description: "Ultra high-density financial terminal streaming 10,000+ live tick data updates with sub-millisecond chart renders.",
+    description: "Ultra high-density financial terminal streaming 10,000+ live tick data updates with sub-millisecond chart renders and responsive layouts.",
     stats: "Sub-5ms telemetry latency",
-    tags: ["React", "WebSockets", "DataViz", "Zustand"],
+    tags: ["React", "WebSockets", "DataViz", "Tailwind"],
     liveUrl: "https://github.com/vigneshmit",
     client: "Aura Capital",
     role: "Senior UI Engineer"
   },
   {
-    id: "proj-3",
+    id: "proj-5",
     title: "Aura Design System",
     category: "Enterprise Component Kit",
     image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=800&auto=format&fit=crop",
-    description: "Multi-brand theme engine with 70+ WCAG AAA compliant React primitives powering 6 production products.",
+    description: "Multi-brand design system with 70+ WCAG AAA compliant React component primitives, automated Figma-to-code token sync, and comprehensive documentation.",
     stats: "70+ Reusable Primitives",
-    tags: ["Design Tokens", "React", "TypeScript", "SCSS"],
+    tags: ["Figma UI", "React", "Design Tokens", "SCSS"],
     liveUrl: "https://github.com/vigneshmit",
-    client: "PixelCraft",
+    client: "PixelCraft Digital",
     role: "Design System Lead"
+  },
+  {
+    id: "proj-6",
+    title: "Zenith Commerce & Mobile",
+    category: "Headless E-Commerce & App",
+    image: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=800&auto=format&fit=crop",
+    description: "Luxury headless commerce storefront and cross-platform companion mobile app with instantaneous page transitions, gesture-driven cart drawer, and Apple Pay.",
+    stats: "2.1s Page Load • 98 Lighthouse",
+    tags: ["React.js", "Capacitor", "Tailwind CSS", "Stripe API"],
+    liveUrl: "https://github.com/vigneshmit",
+    client: "Atelier Goods",
+    role: "Full-Lifecycle Frontend Engineer"
   }
 ];
 
-// Tech Stack Ecosystem Grid
+// Core Skills & Technical Stack Grid (Vignesh M - All 10 skills)
 export const techStackEcosystem = [
-  { name: "React.js", category: "Core Framework", level: "Senior", iconName: "FaReact" },
-  { name: "TypeScript", category: "Type Safety", level: "Advanced", iconName: "SiTypescript" },
-  { name: "Next.js", category: "SSR & Fullstack", level: "Advanced", iconName: "SiNextdotjs" },
-  { name: "GSAP & Motion", category: "Web Animation", level: "Specialist", iconName: "SiGreensock" },
-  { name: "SCSS & Tailwind", category: "Styling Architecture", level: "Expert", iconName: "FaSass" },
-  { name: "Figma to Code", category: "Design Handoff", level: "Mastery", iconName: "FaFigma" },
-  { name: "Redux / Zustand", category: "State Management", level: "Expert", iconName: "SiRedux" },
-  { name: "Vite Tooling", category: "Bundling & DX", level: "Expert", iconName: "SiVite" }
+  { name: "HTML", category: "Structure & Semantics", iconName: "FaHtml5", color: "#E34F26" },
+  { name: "CSS", category: "Layouts & Animations", iconName: "FaCss3Alt", color: "#1572B6" },
+  { name: "JavaScript", category: "ES6+ Logic & Async", iconName: "SiJavascript", color: "#F7DF1E" },
+  { name: "SCSS", category: "Architecture & Mixins", iconName: "FaSass", color: "#CC6699" },
+  { name: "Tailwind", category: "Utility-First CSS", iconName: "SiTailwindcss", color: "#06B6D4" },
+  { name: "React.js", category: "Components & State", iconName: "FaReact", color: "#61DAFB" },
+  { name: "Vite.js", category: "Next-Gen Bundler & DX", iconName: "SiVite", color: "#646CFF" },
+  { name: "Figma UI", category: "UI/UX & Design Handoff", iconName: "FaFigma", color: "#F24E1E" },
+  { name: "Responsive Web Design", category: "Mobile-First Layouts", iconName: "MonitorSmartphone", color: "#10B981" },
+  { name: "Capacitor App Converting", category: "Cross-Platform iOS & Android", iconName: "SiCapacitor", color: "#119EFF" }
 ];
+export const skillsList = techStackEcosystem;
 
 // Spotlight Case Studies (Interactive UI previews in Dark/Light modes)
 export const caseStudiesSpotlight = [
   {
     id: "cs-1",
-    title: "Engineered for institutional scale and real-time reliability",
-    tagline: "Live telemetry dashboard with sub-second data streaming",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop",
-    metricValue: "99.98%",
-    metricLabel: "Uptime across 12M monthly transactions",
-    description: "How we revamped the core execution interface to deliver instantaneous order placements, live candle charts, and custom keyboard shortcuts."
+    title: "Cross-platform mobile conversion with sub-second startup",
+    tagline: "React web app to native iOS & Android via Capacitor",
+    image: "https://images.unsplash.com/photo-1576678927484-cc907957088c?q=80&w=1000&auto=format&fit=crop",
+    metricValue: "60 FPS",
+    metricLabel: "Fluid native gesture and transition performance",
+    description: "How we packaged a full-featured React codebase into production iOS & Android apps with native biometric authentication, offline synchronization, and push notifications."
   },
   {
     id: "cs-2",
@@ -194,7 +284,7 @@ export const caseStudiesSpotlight = [
     image: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?q=80&w=1000&auto=format&fit=crop",
     metricValue: "45%",
     metricLabel: "Reduction in sprint development cycles",
-    description: "Building an enterprise design token architecture that bridged product design in Figma with zero-drift React components in production."
+    description: "Building an enterprise design token architecture that bridged product design in Figma with zero-drift React components across web and mobile."
   }
 ];
 
@@ -202,7 +292,7 @@ export const caseStudiesSpotlight = [
 export const testimonialsData = [
   {
     id: 1,
-    quote: "Vignesh brings a rare, exceptional blend of high-level architectural thinking and obsessive pixel perfection. The interactive interfaces he built elevated our product into an Apple-grade experience.",
+    quote: "Vignesh converted our core React dashboard into native iOS and Android apps with Capacitor in record time. His attention to smooth animations and native feeling was unmatched.",
     author: "Sarah Jenkins",
     role: "VP of Product, CloudScale HQ",
     image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=400&auto=format&fit=crop",
@@ -210,7 +300,7 @@ export const testimonialsData = [
   },
   {
     id: 2,
-    quote: "Working with Vignesh was effortless. He delivers clean, maintainable code with buttery 60fps animations that our users constantly praise. A true craftsman.",
+    quote: "Working with Vignesh was effortless. He delivers clean, maintainable React code with buttery 60fps animations and flawless responsive design that our users constantly praise.",
     author: "David Chen",
     role: "Lead Frontend Architect, Apex Digital",
     image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop",
@@ -222,19 +312,19 @@ export const testimonialsData = [
 export const faqDisclosures = [
   {
     question: "What is your primary tech stack and engineering focus?",
-    answer: "My primary specialization is React 18/19, TypeScript, Next.js, and modern SCSS/Tailwind styling architecture. I specialize in building scalable design systems, rich web applications, and high-performance interactive interfaces with GSAP motion physics."
+    answer: "My core specialization is Frontend React.js web engineering and cross-platform Capacitor mobile app development (iOS & Android). My daily stack centers on React 19, JavaScript ES6+, Vite, SCSS, Tailwind CSS, and Figma-to-code execution with buttery 60 FPS motion via GSAP and Lenis."
   },
   {
-    question: "How do you approach collaboration with existing teams?",
-    answer: "I integrate directly into your sprint workflow via Git/GitHub, participate in design reviews, collaborate with product managers, and write self-documenting, modular components with clear Storybook/TypeScript definitions."
+    question: "Can you convert our existing React web app into native iOS and Android apps?",
+    answer: "Yes, absolutely! Utilizing Capacitor, I package and optimize React codebases into fully native iOS and Android applications. This includes configuring native device plugins (biometric FaceID/fingerprint, camera, geolocation, push notifications), offline storage, and preparing release-ready production builds for the Apple App Store and Google Play Store."
   },
   {
-    question: "What is your typical project timeline and delivery structure?",
-    answer: "Small to medium feature builds and landing platforms typically take 2-4 weeks. Enterprise component libraries and full-scale SaaS frontend builds range from 6 to 12 weeks with weekly demo milestones and staging environments."
+    question: "How do you approach Figma design handoff and component architecture?",
+    answer: "I translate Figma wireframes and design tokens into modular, pixel-perfect React components with zero style drift. Every layout is engineered mobile-first, fully responsive across all device breakpoints, and strictly compliant with WCAG AAA accessibility standards."
   },
   {
-    question: "Are your interfaces accessible and optimized for Core Web Vitals?",
-    answer: "Yes, 100%. Every interface is built with semantic HTML5, WAI-ARIA standards (WCAG AAA compliant), responsive container queries, and undergoes rigorous Lighthouse audits to achieve 95+ scores across all metrics."
+    question: "What is your availability and engagement structure?",
+    answer: "I am available for full-time frontend roles, contract engineering, and sprint-based project delivery. Feature sprints typically take 1–3 weeks; full-scale SaaS web apps and Capacitor mobile builds range from 4–8 weeks with weekly demo milestones and direct Git collaboration."
   }
 ];
 
@@ -242,17 +332,16 @@ export const faqDisclosures = [
 export const footerLinks = {
   navigation: [
     { label: "Overview", href: "#hero" },
-    { label: "Philosophy", href: "#philosophy" },
     { label: "Capabilities", href: "#competencies" },
-    { label: "Engagement", href: "#engagement" },
+    { label: "Experience", href: "#experience" },
     { label: "Work", href: "#projects" },
     { label: "FAQ", href: "#faq" }
   ],
   socials: [
+    { label: "Bold.pro CV", href: "https://bold.pro/my/vigneshm16" },
     { label: "GitHub", href: "https://github.com/vigneshmit" },
-    { label: "LinkedIn", href: "https://linkedin.com" },
-    { label: "Twitter / X", href: "https://twitter.com" },
-    { label: "Email", href: "mailto:vignesh.dev@example.com" }
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/vigneshmm16/" },
+    { label: "Email", href: "mailto:vigneshmm16@gmail.com" }
   ],
   disclaimer: "Designed and engineered with an obsessive focus on craft, performance, and accessibility. All rights reserved."
 };

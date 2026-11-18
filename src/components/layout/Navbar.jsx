@@ -1,24 +1,58 @@
 import React, { useState, useEffect } from 'react';
 import { personalData } from '../../data/portfolioData';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { smoothScrollTo } from '../../hooks/useLenis';
+import { MagneticButton } from '../common/MagneticButton';
+import { VLogo } from '../common/VLogo';
 import './Navbar.scss';
 
 const NAV_ITEMS = [
   { id: 'hero', label: 'Overview' },
-  { id: 'philosophy', label: 'Philosophy' },
   { id: 'competencies', label: 'Capabilities' },
-  { id: 'engagement', label: 'Engagement' },
+  { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Work' },
+  { id: 'skills', label: 'Skills' },
   { id: 'faq', label: 'FAQ' },
 ];
 
 export const Navbar = ({ onOpenContact }) => {
+  const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
+    let lastScrollY = window.scrollY;
+    let ticking = false;
+
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      const currentScrollY = window.scrollY;
+
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setIsScrolled(currentScrollY > 40);
+
+          // Near top of page: always reveal
+          if (currentScrollY <= 80) {
+            setIsVisible(true);
+          } else {
+            const delta = currentScrollY - lastScrollY;
+
+            // Threshold of 8px prevents accidental trigger on micro-movements
+            if (delta > 8) {
+              // Scrolling down -> hide navbar
+              setIsVisible(false);
+            } else if (delta < -8) {
+              // Scrolling up -> reveal navbar immediately
+              setIsVisible(true);
+            }
+          }
+
+          lastScrollY = Math.max(0, currentScrollY);
+          ticking = false;
+        });
+
+        ticking = true;
+      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -27,16 +61,13 @@ export const Navbar = ({ onOpenContact }) => {
 
   const scrollToSection = (id) => {
     setMobileMenuOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      const yOffset = -80;
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
+    smoothScrollTo(`#${id}`, { offset: -80 });
   };
 
+  const showNavbar = isVisible || mobileMenuOpen;
+
   return (
-    <header className={`editorial-navbar ${isScrolled ? 'scrolled' : ''}`}>
+    <header className={`editorial-navbar ${isScrolled ? 'scrolled' : ''} ${showNavbar ? 'nav-visible' : 'nav-hidden'}`}>
       <div className="navbar-inner">
         {/* Brand Monogram / Name */}
         <a 
@@ -47,7 +78,7 @@ export const Navbar = ({ onOpenContact }) => {
             scrollToSection('hero');
           }}
         >
-          <span className="brand-symbol">✦</span>
+          <VLogo size={24} variant="dark" className="brand-v-logo" />
           <span className="brand-title">{personalData.brandName || personalData.name}</span>
         </a>
 
@@ -69,19 +100,21 @@ export const Navbar = ({ onOpenContact }) => {
 
         {/* Right CTA */}
         <div className="navbar-right-actions">
-          <button 
-            className="btn-pill-primary navbar-cta-btn"
-            onClick={() => {
-              if (onOpenContact) {
-                onOpenContact();
-              } else {
-                scrollToSection('contact');
-              }
-            }}
-          >
-            <span>Get in Touch</span>
-            <ArrowUpRight size={15} />
-          </button>
+          <MagneticButton strength={0.25}>
+            <button 
+              className="btn-pill-primary navbar-cta-btn"
+              onClick={() => {
+                if (onOpenContact) {
+                  onOpenContact();
+                } else {
+                  scrollToSection('contact');
+                }
+              }}
+            >
+              <span>Get in Touch</span>
+              <ArrowUpRight size={15} />
+            </button>
+          </MagneticButton>
 
           {/* Mobile Hamburger Toggle */}
           <button

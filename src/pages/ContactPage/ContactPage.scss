@@ -1,0 +1,558 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.contact-page-root {
+  min-height: 100vh;
+  background-color: $bg-primary;
+  color: $text-primary;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+
+  // Floating Top Navigation Bar
+  .contact-page-topbar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding: 1.25rem 0;
+    background-color: rgba(250, 248, 245, 0.9);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid $border-card;
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .back-home-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      border: 1px solid $border-card;
+      color: $text-primary;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(18, 19, 22, 0.04);
+      transition: all $transition-fast;
+
+      &:hover {
+        background-color: $text-primary;
+        color: #FFFFFF;
+        border-color: $text-primary;
+        transform: translateX(-3px);
+      }
+    }
+
+    .topbar-status-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: $text-secondary;
+      padding: 0.4rem 0.9rem;
+      background-color: rgba(18, 19, 22, 0.04);
+      border-radius: 9999px;
+
+      @include mobile {
+        display: none;
+      }
+
+      .live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: #10B981;
+        animation: livePulse 2.4s infinite ease-in-out;
+      }
+    }
+  }
+
+  // Header Title Row
+  .contact-page-header {
+    max-width: 760px;
+    margin-bottom: 3.5rem;
+
+    .section-kicker {
+      display: inline-block;
+      font-family: $font-mono;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: $accent-blue;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-page-title {
+      font-size: 2.85rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: $text-primary;
+      margin-bottom: 1.25rem;
+
+      @include tablet {
+        font-size: 2.25rem;
+      }
+
+      .serif-accent {
+        font-family: $font-serif;
+        font-style: italic;
+        font-weight: 400;
+      }
+    }
+
+    .contact-page-lead {
+      font-size: 1.12rem;
+      line-height: 1.7;
+      color: $text-secondary;
+
+      strong {
+        color: $text-primary;
+      }
+    }
+  }
+
+  // 2-Column Responsive Layout
+  .contact-page-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.25fr;
+    gap: 3rem;
+    align-items: flex-start;
+
+    @include tablet {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+
+  // ==========================================
+  // LEFT COLUMN: RECRUITER & TALENT DOSSIER
+  // ==========================================
+  .recruiter-dossier-col {
+    .dossier-card {
+      background-color: #FFFFFF;
+      border: 1px solid $border-card;
+      border-radius: 24px;
+      padding: 2.25rem 2rem;
+      box-shadow: 0 16px 40px rgba(18, 19, 22, 0.05);
+
+      .dossier-profile-header {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+
+        .dossier-avatar {
+          width: 72px;
+          height: 72px;
+          border-radius: 50%;
+          object-fit: cover;
+          object-position: center 15%;
+          border: 2px solid #FFFFFF;
+          box-shadow: 0 4px 14px rgba(18, 19, 22, 0.12);
+        }
+
+        .dossier-identity {
+          .dossier-name-row {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+
+            .dossier-name {
+              font-size: 1.35rem;
+              font-weight: 700;
+              color: $text-primary;
+            }
+
+            .badge-available {
+              padding: 0.2rem 0.6rem;
+              border-radius: 9999px;
+              background-color: rgba(16, 185, 129, 0.1);
+              color: #059669;
+              font-size: 0.72rem;
+              font-weight: 700;
+              text-transform: uppercase;
+              letter-spacing: 0.04em;
+            }
+          }
+
+          .dossier-role {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: $accent-blue;
+            margin-top: 0.15rem;
+          }
+
+          .dossier-location {
+            font-size: 0.8rem;
+            color: $text-muted;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            margin-top: 0.3rem;
+          }
+        }
+      }
+
+      .dossier-divider {
+        height: 1px;
+        background-color: $border-card;
+        margin: 1.75rem 0;
+      }
+
+      // 1-Click Action Buttons
+      .dossier-action-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+
+        .btn-full-width {
+          width: 100%;
+          display: block;
+        }
+
+        .btn-dossier-primary {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.6rem;
+          padding: 0.85rem 1.5rem;
+          border-radius: 12px;
+          background-color: $text-primary;
+          color: #FFFFFF;
+          font-size: 0.92rem;
+          font-weight: 600;
+          border: 1px solid $text-primary;
+          box-shadow: 0 4px 16px rgba(18, 19, 22, 0.15);
+          cursor: pointer;
+          transition: all $transition-fast;
+
+          &:hover {
+            background-color: #2D3038;
+            transform: translateY(-2px);
+          }
+        }
+
+        .dossier-dual-buttons {
+          display: flex;
+          gap: 0.85rem;
+
+          .btn-flex-1 {
+            flex: 1;
+            display: block;
+          }
+
+          .btn-dossier-secondary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            background-color: rgba(18, 19, 22, 0.03);
+            border: 1px solid $border-card;
+            color: $text-primary;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all $transition-fast;
+
+            &:hover {
+              background-color: #FFFFFF;
+              border-color: $text-primary;
+              transform: translateY(-1px);
+            }
+          }
+        }
+
+        .btn-dossier-email {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0.8rem 1rem;
+          border-radius: 12px;
+          background-color: $bg-sand;
+          border: 1px solid $border-card;
+          color: $text-primary;
+          font-size: 0.85rem;
+          cursor: pointer;
+          transition: all $transition-fast;
+
+          &:hover {
+            border-color: $text-primary;
+          }
+
+          .email-copy-left {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+          }
+
+          .copy-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: $text-muted;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            background-color: rgba(18, 19, 22, 0.06);
+          }
+        }
+      }
+
+      // Telemetry Box
+      .recruiter-telemetry-box {
+        background-color: #FAF8F5;
+        border: 1px solid $border-card;
+        border-radius: 14px;
+        padding: 1.25rem 1.15rem;
+
+        .telemetry-heading {
+          font-size: 0.72rem;
+          letter-spacing: 0.08em;
+          color: $text-muted;
+          margin-bottom: 0.85rem;
+        }
+
+        .telemetry-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem 1.25rem;
+
+          .telemetry-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+
+            .t-label {
+              font-size: 0.76rem;
+              color: $text-muted;
+            }
+
+            .t-val {
+              font-size: 0.88rem;
+              font-weight: 600;
+              color: $text-primary;
+
+              &.text-emerald {
+                color: #059669;
+              }
+            }
+          }
+        }
+      }
+
+      .dossier-sla-footnote {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+        color: $text-muted;
+        margin-top: 1.25rem;
+
+        .sla-icon {
+          color: $accent-blue;
+          flex-shrink: 0;
+        }
+      }
+    }
+  }
+
+  // ==========================================
+  // RIGHT COLUMN: TAILORED INQUIRY FORM
+  // ==========================================
+  .inquiry-form-col {
+    .inquiry-card {
+      background-color: #FFFFFF;
+      border: 1px solid $border-card;
+      border-radius: 24px;
+      padding: 2.5rem 2.25rem;
+      box-shadow: 0 16px 40px rgba(18, 19, 22, 0.05);
+
+      @include mobile {
+        padding: 1.75rem 1.25rem;
+      }
+
+      .inquiry-type-selector {
+        margin-bottom: 2rem;
+
+        .field-group-title {
+          display: block;
+          font-size: 0.9rem;
+          font-weight: 600;
+          color: $text-primary;
+          margin-bottom: 0.85rem;
+        }
+
+        .type-pills-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.6rem;
+
+          .inquiry-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.55rem 1.1rem;
+            border-radius: 9999px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            background-color: #FAF8F5;
+            border: 1px solid $border-card;
+            color: $text-secondary;
+            cursor: pointer;
+            transition: all $transition-fast;
+
+            &:hover {
+              border-color: $text-primary;
+              color: $text-primary;
+            }
+
+            &.active {
+              background-color: $text-primary;
+              border-color: $text-primary;
+              color: #FFFFFF;
+              box-shadow: 0 4px 12px rgba(18, 19, 22, 0.15);
+            }
+          }
+        }
+      }
+
+      .inquiry-form-body {
+        display: flex;
+        flex-direction: column;
+        gap: 1.35rem;
+
+        .form-two-col {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1.25rem;
+
+          @include mobile {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        .form-field-group {
+          display: flex;
+          flex-direction: column;
+          gap: 0.45rem;
+
+          .field-label {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: $text-primary;
+
+            .req {
+              color: $accent-terracotta;
+            }
+
+            .optional {
+              font-weight: 400;
+              color: $text-muted;
+              font-size: 0.78rem;
+            }
+          }
+
+          .editorial-input, .editorial-textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border-radius: 12px;
+            background-color: #FAF8F5;
+            border: 1px solid $border-card;
+            color: $text-primary;
+            font-size: 0.95rem;
+            transition: all $transition-fast;
+
+            &::placeholder {
+              color: $text-dim;
+            }
+
+            &:focus {
+              outline: none;
+              border-color: $text-primary;
+              background-color: #FFFFFF;
+              box-shadow: 0 0 0 4px rgba(18, 19, 22, 0.05);
+            }
+          }
+
+          .editorial-textarea {
+            resize: vertical;
+            min-height: 120px;
+          }
+        }
+
+        .form-footer-action {
+          margin-top: 0.75rem;
+
+          .btn-full-width {
+            width: 100%;
+            display: block;
+          }
+
+          .submit-inquiry-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1rem;
+            justify-content: center;
+          }
+
+          .privacy-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: $text-muted;
+            margin-top: 0.85rem;
+          }
+        }
+      }
+
+      // Success State View
+      .inquiry-success-view {
+        text-align: center;
+        padding: 2.5rem 1.5rem;
+
+        .success-icon-badge {
+          width: 64px;
+          height: 64px;
+          border-radius: 50%;
+          background-color: rgba(16, 185, 129, 0.12);
+          color: #059669;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin: 0 auto 1.5rem;
+        }
+
+        .success-title {
+          font-size: 1.6rem;
+          font-weight: 700;
+          color: $text-primary;
+          margin-bottom: 0.85rem;
+        }
+
+        .success-copy {
+          font-size: 1.02rem;
+          line-height: 1.65;
+          color: $text-secondary;
+          max-width: 480px;
+          margin: 0 auto 2rem;
+        }
+
+        .success-actions {
+          display: flex;
+          justify-content: center;
+          gap: 1rem;
+          flex-wrap: wrap;
+        }
+      }
+    }
+  }
+}

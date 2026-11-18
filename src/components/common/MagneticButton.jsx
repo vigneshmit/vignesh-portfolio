@@ -1,12 +1,12 @@
 import React from 'react';
-import { useMagnetic } from '../../hooks/useMagnetic';
 
-export const MagneticButton = ({ children, strength = 0.35, className = '', ...props }) => {
-  const ref = useMagnetic(strength);
-
+// Render children directly without magnetic translation for clean, stable button interaction
+export const MagneticButton = ({ children, className = '', ...props }) => {
   return (
-    <div ref={ref} className={`magnetic-wrap ${className}`} {...props}>
+    <div className={`button-wrap ${className}`} {...props}>
       {children}
     </div>
   );
 };
+
+export default MagneticButton;

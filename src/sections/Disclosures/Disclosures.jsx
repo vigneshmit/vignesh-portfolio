@@ -1,26 +1,27 @@
 import React, { useState } from 'react';
 import { faqDisclosures } from '../../data/portfolioData';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
+import { useScrollReveal } from '../../hooks/useScrollReveal';
 import './Disclosures.scss';
 
 export const Disclosures = () => {
   const [openIndex, setOpenIndex] = useState(0);
+  const containerRef = useScrollReveal();
 
   const toggleAccordion = (idx) => {
     setOpenIndex(openIndex === idx ? -1 : idx);
   };
 
   return (
-    <section id="faq" className="editorial-disclosures-section section-spacing">
+    <section id="faq" ref={containerRef} className="editorial-disclosures-section section-spacing">
       <div className="container">
         <div className="disclosures-layout">
           {/* Left Column: Heading */}
           <div className="disclosures-heading-side">
-            <span className="section-kicker">FAQ &amp; Insights</span>
-            <h2 className="disclosures-title">
+            <h2 className="disclosures-title reveal-fade-up">
               Engineering standards <span className="serif-accent">&amp; disclosures</span>
             </h2>
-            <p className="disclosures-sub">
+            <p className="disclosures-sub reveal-fade-up">
               Transparent answers regarding working models, code quality gates, delivery timelines, and intellectual property.
             </p>
           </div>
@@ -32,7 +33,7 @@ export const Disclosures = () => {
               return (
                 <div 
                   key={idx} 
-                  className={`disclosure-accordion-row ${isOpen ? 'open' : ''}`}
+                  className={`disclosure-accordion-row reveal-stagger-card ${isOpen ? 'open' : ''}`}
                   onClick={() => toggleAccordion(idx)}
                 >
                   <div className="disclosure-row-header">

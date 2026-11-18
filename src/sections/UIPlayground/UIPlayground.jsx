@@ -3,29 +3,20 @@ import confetti from 'canvas-confetti';
 import { SectionTitle } from '../../components/common/SectionTitle';
 import { TiltCard } from '../../components/ui/TiltCard';
 import { 
-  Sparkles, Sliders, Activity, Flame, CheckCircle2, Copy, 
-  Check, Bell, TrendingUp, ShieldCheck, ToggleRight, Eye, X 
+  Sparkles, Sliders, Activity, Flame, Copy, 
+  Check, TrendingUp, ShieldCheck, Eye, X 
 } from 'lucide-react';
 import { FaReact } from 'react-icons/fa';
 import './UIPlayground.scss';
 
 export const UIPlayground = () => {
-  // Widget 1: Analytics Timeframe State
   const [timeframe, setTimeframe] = useState('7D');
   const [analyticsMetric, setAnalyticsMetric] = useState({ value: '$128,450', change: '+18.4%', trend: 'up' });
-
-  // Widget 2: Form Interaction State
   const [formData, setFormData] = useState({ email: '', role: 'Lead Architect', notifications: true });
   const [formValid, setFormValid] = useState(false);
-
-  // Widget 3: Button Showcase state
   const [liked, setLiked] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
-
-  // Widget 4: Interactive Modal Dialog
   const [modalOpen, setModalOpen] = useState(false);
-
-  // Widget 5: Accent switcher
   const [activeAccent, setActiveAccent] = useState('#6366f1');
 
   const handleTimeframeChange = (tf) => {

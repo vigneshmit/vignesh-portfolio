@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { testimonialsData } from '../../data/portfolioData';
 import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
+import { useScrollReveal } from '../../hooks/useScrollReveal';
+import { MagneticButton } from '../../components/common/MagneticButton';
 import './Testimonials.scss';
 
 export const Testimonials = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const containerRef = useScrollReveal();
 
   const handlePrev = () => {
     setCurrentIndex((prev) => (prev === 0 ? testimonialsData.length - 1 : prev - 1));
@@ -17,18 +20,17 @@ export const Testimonials = () => {
   const current = testimonialsData[currentIndex];
 
   return (
-    <section className="editorial-testimonials-section section-spacing">
+    <section ref={containerRef} className="editorial-testimonials-section section-spacing">
       <div className="container">
         <div className="testimonials-wrap">
           <div className="testimonials-header">
-            <span className="section-kicker">Client Perspectives</span>
-            <h2 className="testimonials-title">
+            <h2 className="testimonials-title reveal-fade-up">
               Trusted by engineering <span className="serif-accent">&amp; product leaders</span>
             </h2>
           </div>
 
           {/* Large Editorial Quote Card */}
-          <div className="editorial-quote-card">
+          <div className="editorial-quote-card reveal-fade-up">
             <div className="quote-icon-box">
               <Quote size={32} className="quote-mark" />
             </div>
@@ -54,12 +56,16 @@ export const Testimonials = () => {
                 </div>
 
                 <div className="nav-arrow-btns">
-                  <button onClick={handlePrev} className="arrow-btn" aria-label="Previous review">
-                    <ChevronLeft size={18} />
-                  </button>
-                  <button onClick={handleNext} className="arrow-btn" aria-label="Next review">
-                    <ChevronRight size={18} />
-                  </button>
+                  <MagneticButton strength={0.25}>
+                    <button onClick={handlePrev} className="arrow-btn" aria-label="Previous review">
+                      <ChevronLeft size={18} />
+                    </button>
+                  </MagneticButton>
+                  <MagneticButton strength={0.25}>
+                    <button onClick={handleNext} className="arrow-btn" aria-label="Next review">
+                      <ChevronRight size={18} />
+                    </button>
+                  </MagneticButton>
                 </div>
               </div>
             </div>

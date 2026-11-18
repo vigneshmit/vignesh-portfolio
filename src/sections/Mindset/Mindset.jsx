@@ -28,7 +28,6 @@ export const Mindset = () => {
         {/* 5-Step Process Interactive Selector */}
         <div className="process-timeline-nav">
           {processSteps.map((step, idx) => {
-            const Icon = stepIcons[idx];
             const isActive = activeStepIndex === idx;
             return (
               <button

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { personalData } from '../../data/portfolioData';
+import { VLogo } from '../common/VLogo';
 import './LoadingScreen.scss';
 
 export const LoadingScreen = ({ onComplete }) => {
@@ -32,9 +33,11 @@ export const LoadingScreen = ({ onComplete }) => {
   return (
     <div className={`editorial-loader-overlay ${isFinished ? 'fade-out' : ''}`}>
       <div className="loader-center-box">
-        <div className="loader-brand-symbol">✦</div>
+        <div className="loader-brand-logo">
+          <VLogo size={56} className="loader-v-icon" />
+        </div>
         <div className="loader-brand-title">{personalData.brandName || personalData.name}</div>
-        <div className="loader-role-subtitle">Digital Engineering &amp; UI Architecture</div>
+        <div className="loader-role-subtitle">Frontend React.js &amp; Capacitor Mobile Developer</div>
 
         <div className="loader-progress-bar-track">
           <div className="loader-progress-bar-fill" style={{ width: `${progress}%` }} />

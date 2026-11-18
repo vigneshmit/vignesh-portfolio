@@ -2,14 +2,14 @@ import React, { useState } from 'react';
 import { skillsData, marqueeTechList } from '../../data/portfolioData';
 import { SectionTitle } from '../../components/common/SectionTitle';
 import { TiltCard } from '../../components/ui/TiltCard';
-import { getTechIcon } from '../../components/common/TechBadge';
+import { getTechIcon } from '../../utils/getTechIcon';
 import { 
-  Sparkles, Code, Layers, Wrench, Cpu, CheckCircle, Sliders 
+  Code, Layers, Wrench, Cpu 
 } from 'lucide-react';
 import './Skills.scss';
 
 export const Skills = () => {
-  const [activeCategory, setActiveCategory] = useState('all'); // 'all' | 'frontend' | 'uiEngineering' | 'tools'
+  const [activeCategory, setActiveCategory] = useState('all');
 
   const categories = [
     { id: 'all', label: 'All Technologies', icon: Cpu },

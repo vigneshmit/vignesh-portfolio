@@ -1,53 +1,61 @@
 import React from 'react';
 import { competenciesData } from '../../data/portfolioData';
-import { CheckCircle2 } from 'lucide-react';
+import { Code2, Smartphone, Sparkles, Layers } from 'lucide-react';
+import { useScrollReveal } from '../../hooks/useScrollReveal';
+import { TiltCard } from '../../components/ui/TiltCard';
 import './Competencies.scss';
 
+const COMPETENCY_ICONS = [Code2, Smartphone, Sparkles, Layers];
+
 export const Competencies = () => {
+  const containerRef = useScrollReveal();
+
   return (
-    <section id="competencies" className="editorial-competencies-section section-spacing">
+    <section id="competencies" ref={containerRef} className="editorial-competencies-section section-spacing">
       <div className="container">
-        <div className="competencies-grid">
-          {/* Left Column: Capabilities List */}
-          <div className="competencies-text-col">
-            <span className="section-kicker">{competenciesData.kicker}</span>
-            <h2 className="competencies-title">
-              {competenciesData.title}
-            </h2>
-            <p className="competencies-lead">
-              {competenciesData.subtitle}
-            </p>
+        {/* Section Heading */}
+        <div className="competencies-header-wrap">
+          <h2 className="competencies-title reveal-fade-up">
+            {competenciesData.title}
+          </h2>
+          <p className="competencies-lead reveal-fade-up">
+            {competenciesData.subtitle}
+          </p>
+        </div>
 
-            <div className="competencies-points-list">
-              {competenciesData.points.map((pt, idx) => (
-                <div key={idx} className="competency-item">
-                  <div className="item-icon-box">
-                    <CheckCircle2 size={19} className="check-icon" />
+        {/* 2x2 Capabilities Cards Grid */}
+        <div className="competencies-points-grid">
+          {competenciesData.points.map((pt, idx) => {
+            const IconComponent = COMPETENCY_ICONS[idx % COMPETENCY_ICONS.length];
+            return (
+              <TiltCard 
+                key={idx} 
+                maxTilt={4} 
+                glowColor="rgba(18, 19, 22, 0.04)"
+                className="reveal-stagger-card"
+              >
+                <div className="competency-card">
+                  <div className="card-top-header">
+                    <div className="item-icon-box">
+                      <IconComponent size={20} className="check-icon" />
+                    </div>
+                    <span className="competency-index font-mono">0{idx + 1}</span>
                   </div>
-                  <div className="item-details">
-                    <h3 className="item-heading">{pt.title}</h3>
-                    <p className="item-desc">{pt.detail}</p>
-                  </div>
+                  <h3 className="item-heading">{pt.title}</h3>
+                  <p className="item-desc">{pt.detail}</p>
+                  
+                  {/* Tech stack badge pills */}
+                  {pt.tags && pt.tags.length > 0 && (
+                    <div className="competency-tags-row">
+                      {pt.tags.map((tag, tIdx) => (
+                        <span key={tIdx} className="comp-tag-pill">{tag}</span>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right Column: Editorial Portrait Photography */}
-          <div className="competencies-photo-col">
-            <div className="photo-card-frame">
-              <img 
-                src={competenciesData.portraitImage} 
-                alt="Senior software engineer at work"
-                className="editorial-img competency-portrait" 
-                loading="lazy"
-              />
-              <div className="photo-caption-tag">
-                <span className="caption-label">Standard of Execution</span>
-                <span className="caption-sub">Direct engineer-to-production pipeline</span>
-              </div>
-            </div>
-          </div>
+              </TiltCard>
+            );
+          })}
         </div>
       </div>
     </section>

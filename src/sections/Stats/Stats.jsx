@@ -2,7 +2,7 @@ import React from 'react';
 import { statsData } from '../../data/portfolioData';
 import { AnimatedCounter } from '../../components/ui/AnimatedCounter';
 import { TiltCard } from '../../components/ui/TiltCard';
-import { Sparkles, TrendingUp } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import './Stats.scss';
 
 export const Stats = () => {

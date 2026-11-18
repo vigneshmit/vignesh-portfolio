@@ -1,74 +1,91 @@
-import React, { useState } from 'react';
-import { useLenis } from './hooks/useLenis';
-import { LoadingScreen } from './components/layout/LoadingScreen';
-import { CustomCursor } from './components/common/CustomCursor';
+import React, { useState, useEffect } from 'react';
+import { useLenis, getLenis } from './hooks/useLenis';
 import { ScrollProgress } from './components/common/ScrollProgress';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 
-// Luxury Editorial Sections
 import { Hero } from './sections/Hero/Hero';
-import { About } from './sections/About/About';
 import { Competencies } from './sections/Competencies/Competencies';
+import { Experience } from './sections/Experience/Experience';
 import { EngagementTiers } from './sections/EngagementTiers/EngagementTiers';
 import { Projects } from './sections/Projects/Projects';
 import { TechEcosystem } from './sections/TechEcosystem/TechEcosystem';
 import { CaseStudySpotlight } from './sections/CaseStudySpotlight/CaseStudySpotlight';
-import { Testimonials } from './sections/Testimonials/Testimonials';
 import { CtaBanner } from './sections/CtaBanner/CtaBanner';
 import { Disclosures } from './sections/Disclosures/Disclosures';
-import { Contact } from './sections/Contact/Contact';
+
+import { ContactPage } from './pages/ContactPage/ContactPage';
 
 export const App = () => {
-  const [isLoading, setIsLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(() => {
+    const hash = window.location.hash;
+    return hash === '#/contact' || hash === '#contact' ? 'contact' : 'home';
+  });
 
-  // Initialize Lenis Smooth Scrolling
   useLenis();
 
-  const handleOpenContact = () => {
-    const el = document.getElementById('contact');
-    if (el) {
-      const yOffset = -80;
-      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
+  useEffect(() => {
+    const handlePopState = () => {
+      const hash = window.location.hash;
+      if (hash === '#/contact' || hash === '#contact') {
+        setCurrentPage('contact');
+      } else {
+        setCurrentPage('home');
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      getLenis()?.scrollTo(0, { immediate: true });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    window.addEventListener('hashchange', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('hashchange', handlePopState);
+    };
+  }, []);
+
+  const navigateToContact = () => {
+    window.history.pushState({ page: 'contact' }, '', '#/contact');
+    setCurrentPage('contact');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    getLenis()?.scrollTo(0, { immediate: true });
+  };
+
+  const navigateToHome = () => {
+    window.history.pushState({ page: 'home' }, '', '#/');
+    setCurrentPage('home');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    getLenis()?.scrollTo(0, { immediate: true });
   };
 
   return (
     <div className="portfolio-app-root">
-      {/* Preloader */}
-      {isLoading && (
-        <LoadingScreen onComplete={() => setIsLoading(false)} />
-      )}
-
-      {/* Fluid Difference Inverted Cursor & Progress */}
-      <CustomCursor />
       <ScrollProgress />
 
-      {/* Ambient Grid Texture */}
       <div className="ambient-bg" aria-hidden="true">
         <div className="grid-pattern" />
       </div>
 
-      {/* Sticky Editorial Navigation */}
-      <Navbar onOpenContact={handleOpenContact} />
+      {currentPage === 'contact' ? (
+        <ContactPage onBackToHome={navigateToHome} />
+      ) : (
+        <>
+          <Navbar onOpenContact={navigateToContact} />
 
-      {/* Main Content Flow */}
-      <main className="main-content-flow">
-        <Hero onOpenContact={handleOpenContact} />
-        <About />
-        <Competencies />
-        <EngagementTiers onOpenContact={handleOpenContact} />
-        <Projects />
-        <TechEcosystem />
-        <CaseStudySpotlight onOpenContact={handleOpenContact} />
-        <Testimonials />
-        <CtaBanner onOpenContact={handleOpenContact} />
-        <Disclosures />
-        <Contact />
-      </main>
+          <main className="main-content-flow">
+            <Hero onOpenContact={navigateToContact} />
+            <Competencies />
+            <Experience />
+            <EngagementTiers onOpenContact={navigateToContact} />
+            <Projects />
+            <TechEcosystem />
+            <CaseStudySpotlight onOpenContact={navigateToContact} />
+            <CtaBanner onOpenContact={navigateToContact} />
+            <Disclosures />
+          </main>
+        </>
+      )}
 
-      {/* Global Black Editorial Footer */}
       <Footer />
     </div>
   );
